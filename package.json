@@ -1,0 +1,45 @@
+{
+  "name": "pinloft",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A full-stack AI studio: streaming chat, image generation, and a wall of pinned results, through an Express API that keeps provider keys on the server. Built with React, TypeScript, Tailwind CSS, Express, and Zod.",
+  "license": "MIT",
+  "author": "NM Dev \u00b7 Nitzan Mizrachi (https://nm-dev.com)",
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": "^22.18.0 || >=24.0.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm run dev -w @pinloft/server",
+    "dev:client": "npm run dev -w @pinloft/client",
+    "start": "npm start -w @pinloft/server",
+    "build": "npm run build -w @pinloft/client",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -b",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.4",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@pinloft/shared",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The API contract shared by the PinLoft client and server: limits, Zod schemas, and the event-stream format.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "zod": "^4.3.5"
+  }
+}

@@ -1,0 +1,40 @@
+# PinLoft API on Render (Blueprint).
+#
+# In Render: New -> Blueprint -> connect this repository. Render reads this file, creates the web
+# service, and asks for the two values marked sync: false. Every push to main redeploys the API.
+# The free plan sleeps after 15 minutes without requests; the client shows a wake-up message while
+# the first request starts it again (about a minute).
+
+services:
+  - type: web
+    name: pinloft-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: npm ci --workspace @pinloft/server --include-workspace-root
+    startCommand: npm start --workspace @pinloft/server
+    healthCheckPath: /api/health
+    # Only changes to the API or the shared contract redeploy it
+    buildFilter:
+      paths:
+        - server/**
+        - shared/**
+        - package.json
+        - package-lock.json
+        - render.yaml
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: CLIENT_ORIGIN
+        value: https://nitzanm23.github.io
+      - key: TRUST_PROXY
+        value: "1"
+      - key: AI_PROVIDER
+        value: cloudflare
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false

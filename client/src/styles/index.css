@@ -1,0 +1,444 @@
+/**
+ * PinLoft: styles.
+ *
+ * Tailwind CSS with the app's design tokens. Colors are CSS variables that switch with the theme,
+ * exposed to Tailwind as utilities (bg-panel, text-muted, border-line). Components are styled with
+ * utilities; this file holds the tokens, the base layer, the typography of AI replies (whose HTML
+ * comes from Markdown and cannot carry classes), and the studio's materials: persona light, the
+ * pegboard wall, polaroid paper, and the few animations.
+ */
+
+@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/literata";
+@import "@fontsource-variable/caveat";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ========== TOKENS ========== */
+/* Daylight in a loft: plaster walls, slate ink, a teal accent, and one patch of sunlight */
+:root {
+  --bg: #eef0ec;
+  --panel: #f7f8f5;
+  --raised: #ffffff;
+  --line: #d4d9d1;
+  --ink: #17202a;
+  --muted: #56616c;
+  --accent: #0b6b61;
+  --accent-strong: #08574f;
+  --accent-soft: #dcebe7;
+  --on-accent: #ffffff;
+  --sun: #f2c14e;
+  --danger: #b42318;
+  --danger-soft: #fbe9e7;
+  --code-bg: #1d2630;
+  --code-ink: #e7ecef;
+  /* The wall: a pale pegboard, and the paper that is pinned to it */
+  --wall: #e3e7e0;
+  --peg: #c5ccc2;
+  --paper: #fffefb;
+  --paper-ink: #1d252e;
+  --persona: #3157d5;
+  color-scheme: light;
+}
+
+/* Night in the loft: the same materials under lamplight */
+[data-theme="dark"] {
+  --bg: #141b23;
+  --panel: #19222c;
+  --raised: #202b36;
+  --line: #2e3a46;
+  --ink: #e9ece6;
+  --muted: #a3aeb8;
+  --accent: #63c7b8;
+  --accent-strong: #84d5c9;
+  --accent-soft: #1c3a38;
+  --on-accent: #0c1b19;
+  --sun: #f5cd62;
+  --danger: #ff8a7a;
+  --danger-soft: #3a2024;
+  --code-bg: #0f151b;
+  --code-ink: #e7ecef;
+  --wall: #0f151b;
+  --peg: #26313b;
+  --paper: #e4e8e1;
+  --paper-ink: #1d252e;
+  --persona: #8aa4ff;
+  color-scheme: dark;
+}
+
+/* Persona light: each built-in persona tints the studio its own color; custom personas share slate.
+   Used for light and pins, never for text, so each meets the 3:1 contrast of graphics. */
+.tint-balanced {
+  --persona: #3157d5;
+}
+.tint-developer {
+  --persona: #1d7f54;
+}
+.tint-writer {
+  --persona: #8b3fa8;
+}
+.tint-teacher {
+  --persona: #a86f00;
+}
+.tint-creative {
+  --persona: #cc3462;
+}
+.tint-custom {
+  --persona: #56657a;
+}
+[data-theme="dark"] .tint-balanced {
+  --persona: #8aa4ff;
+}
+[data-theme="dark"] .tint-developer {
+  --persona: #5fcf98;
+}
+[data-theme="dark"] .tint-writer {
+  --persona: #cf8be6;
+}
+[data-theme="dark"] .tint-teacher {
+  --persona: #f0b93a;
+}
+[data-theme="dark"] .tint-creative {
+  --persona: #ff8aa8;
+}
+[data-theme="dark"] .tint-custom {
+  --persona: #a3b1bf;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-sun: var(--sun);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-wall: var(--wall);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-persona: var(--persona);
+}
+
+@theme {
+  --font-sans:
+    "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-serif:
+    "Literata Variable", ui-serif, Georgia, "Times New Roman", serif;
+  /* Handwriting, only for the captions written on polaroids */
+  --font-hand: "Caveat Variable", "Segoe Print", "Bradley Hand", cursive;
+  --font-mono:
+    ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* ========== BASE ========== */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--sun) 45%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  dialog::backdrop {
+    background: rgb(10 15 20 / 0.45);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ========== REPLY TYPOGRAPHY ========== */
+/* AI replies are set in Literata, like a page to read; everything around them stays in the sans */
+@layer components {
+  .reply {
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  .reply > * + * {
+    margin-top: 0.9em;
+  }
+
+  .reply h1,
+  .reply h2,
+  .reply h3,
+  .reply h4 {
+    font-family: var(--font-sans);
+    font-weight: 650;
+    line-height: 1.3;
+    margin-top: 1.4em;
+  }
+
+  .reply h1 {
+    font-size: 1.35rem;
+  }
+
+  .reply h2 {
+    font-size: 1.2rem;
+  }
+
+  .reply h3,
+  .reply h4 {
+    font-size: 1.05rem;
+  }
+
+  .reply ul,
+  .reply ol {
+    padding-left: 1.4em;
+  }
+
+  .reply ul {
+    list-style: disc;
+  }
+
+  .reply ol {
+    list-style: decimal;
+  }
+
+  .reply li + li {
+    margin-top: 0.3em;
+  }
+
+  .reply li::marker {
+    color: var(--muted);
+  }
+
+  .reply a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .reply strong {
+    font-weight: 650;
+  }
+
+  .reply blockquote {
+    border-left: 3px solid var(--sun);
+    padding-left: 1em;
+    color: var(--muted);
+  }
+
+  .reply hr {
+    border-color: var(--line);
+  }
+
+  .reply :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--accent-soft);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+  }
+
+  .reply table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+
+  /* Cells wrap between words only; the table scrolls sideways when it is wider than the reply */
+  .reply th,
+  .reply td {
+    border: 1px solid var(--line);
+    padding: 0.4em 0.7em;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: normal;
+  }
+
+  .reply th {
+    background: var(--panel);
+    font-weight: 600;
+  }
+}
+
+/* ========== STREAMING CURSOR ========== */
+/* The one patch of sunlight while a reply is written */
+@layer components {
+  .caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background: var(--sun);
+    border-radius: 2px;
+    animation: caret-glow 1.1s ease-in-out infinite;
+  }
+
+  /* While a reply streams, the cursor sits at the end of its last block */
+  .streaming > :last-child::after {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    margin-left: 3px;
+    vertical-align: -0.15em;
+    background: var(--sun);
+    border-radius: 2px;
+    animation: caret-glow 1.1s ease-in-out infinite;
+  }
+
+  @keyframes caret-glow {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+/* ========== STUDIO MATERIALS ========== */
+@layer components {
+  /* Light from the loft window, tinted by the conversation's persona */
+  .persona-light {
+    background-image: radial-gradient(
+      120% 55% at 50% -12%,
+      color-mix(in srgb, var(--persona) 11%, transparent),
+      transparent 70%
+    );
+  }
+
+  /* The wall: pegboard holes on a quiet ground */
+  .pegboard {
+    background-color: var(--wall);
+    background-image: radial-gradient(
+      circle,
+      var(--peg) 1.3px,
+      transparent 1.8px
+    );
+    background-size: 22px 22px;
+    background-position: 11px 11px;
+  }
+
+  /* Paper on the wall: polaroids and pinned passages */
+  .paper {
+    background: var(--paper);
+    color: var(--paper-ink);
+    border-radius: 3px;
+    box-shadow:
+      0 1px 1px rgb(15 20 25 / 0.1),
+      0 12px 22px -14px rgb(15 20 25 / 0.55);
+  }
+
+  /* A pushpin in the persona's color, with a highlight on its head */
+  .pushpin {
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 15px;
+    height: 15px;
+    margin-left: -7.5px;
+    border-radius: 999px;
+    background: radial-gradient(
+      circle at 35% 30%,
+      rgb(255 255 255 / 0.85) 0 14%,
+      var(--persona) 42%
+    );
+    box-shadow:
+      0 2px 2px rgb(0 0 0 / 0.35),
+      inset 0 -2px 2px rgb(0 0 0 / 0.2);
+  }
+
+  /* Items hang slightly askew, each a little differently, and straighten when handled */
+  .wall-item {
+    rotate: var(--tilt, 0deg);
+    transition:
+      rotate 0.2s ease,
+      translate 0.2s ease;
+  }
+  .wall-item:nth-child(4n + 1) {
+    --tilt: -1.6deg;
+  }
+  .wall-item:nth-child(4n + 2) {
+    --tilt: 1.2deg;
+  }
+  .wall-item:nth-child(4n + 3) {
+    --tilt: -0.6deg;
+  }
+  .wall-item:nth-child(4n + 4) {
+    --tilt: 1.8deg;
+  }
+  .wall-item:hover,
+  .wall-item:focus-within {
+    rotate: 0deg;
+    translate: 0 -2px;
+  }
+
+  /* A new picture develops like an instant photo */
+  .develop {
+    animation: develop 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+  }
+  @keyframes develop {
+    from {
+      filter: brightness(0.3) sepia(0.7) saturate(0.2) blur(8px);
+    }
+    55% {
+      filter: brightness(0.85) sepia(0.25) saturate(0.7) blur(1.5px);
+    }
+    to {
+      filter: none;
+    }
+  }
+
+  /* The film while the picture is still being made */
+  .developing {
+    background: linear-gradient(110deg, #2b302d 30%, #3c4440 50%, #2b302d 70%);
+    background-size: 250% 100%;
+    animation: developing 2.2s linear infinite;
+  }
+  @keyframes developing {
+    to {
+      background-position: -150% 0;
+    }
+  }
+
+  /* A message reached from the wall glows briefly in the persona's color */
+  .spotlight {
+    border-radius: 0.75rem;
+    animation: spotlight 1.8s ease-out;
+  }
+  @keyframes spotlight {
+    from {
+      box-shadow: 0 0 0 8px color-mix(in srgb, var(--persona) 35%, transparent);
+      background: color-mix(in srgb, var(--persona) 8%, transparent);
+    }
+    to {
+      box-shadow: 0 0 0 8px transparent;
+      background: transparent;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+client/public/
+coverage/
+dist-lighthouse/
+dist/
+docs/
+package-lock.json
