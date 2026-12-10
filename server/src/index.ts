@@ -1,9 +1,9 @@
 /**
  * PinLoft: server entry.
  *
- * Reads server/.env when it exists, loads the configuration, creates the provider and the app, and starts listening. On SIGTERM
- * (sent by the host before a restart or redeploy) it stops accepting connections and lets replies
- * that are streaming finish for a few seconds before exiting.
+ * Reads server/.env when it exists, loads the configuration, creates the provider and the app, and
+ * starts listening. On SIGTERM (sent by the host before a restart or redeploy) it stops accepting
+ * connections and lets replies that are streaming finish for a few seconds before exiting.
  */
 
 import { existsSync } from "node:fs";

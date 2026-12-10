@@ -2,7 +2,8 @@
  * PinLoft: test config.
  *
  * One Vitest run covers the three workspaces. Shared and server tests run in Node. Client tests run
- * in a simulated browser (happy-dom) with the client's Vite config, so imports resolve as in the app.
+ * in a simulated browser (happy-dom) with the client's Vite config, so imports resolve as in the
+ * app.
  */
 
 import { defineConfig } from "vitest/config";

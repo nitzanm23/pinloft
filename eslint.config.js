@@ -3,7 +3,8 @@
  *
  * One config for every workspace: recommended JavaScript and TypeScript rules; for the client, the
  * rules of React hooks and the accessibility rules for JSX (eslint-plugin-jsx-a11y-x, the ESLint
- * community's maintained edition of jsx-a11y, which supports ESLint 10). Prettier handles formatting.
+ * community's maintained edition of jsx-a11y, which supports ESLint 10). Prettier handles
+ * formatting.
  */
 
 import js from "@eslint/js";

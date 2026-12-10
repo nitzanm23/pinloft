@@ -1,8 +1,8 @@
 /**
  * PinLoft: copy tests.
  *
- * Text people read, in the app, the API's messages, and the READMEs, uses plain hyphens, never en or
- * em dashes. Number ranges are written with "to".
+ * Text people read, in the app, the API's messages, and the READMEs, uses plain hyphens, never en
+ * or em dashes. Number ranges are written with "to".
  */
 
 import { readdirSync, readFileSync, statSync } from "node:fs";

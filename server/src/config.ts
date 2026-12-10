@@ -107,7 +107,9 @@ export interface Config {
   port: number;
   /** Browser origins allowed to call the API. */
   clientOrigins: string[];
-  /** Proxy hops in front of the server (1 on Render), so rate limits see the real client address. */
+  /**
+   * Proxy hops in front of the server (1 on Render), so rate limits see the real client address.
+   */
   trustProxy: number;
   provider: {
     id: ProviderId;
