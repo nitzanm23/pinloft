@@ -1,7 +1,7 @@
 /**
  * PinLoft: Cloudflare Workers AI provider.
  *
- * Chat goes through Workers AI's OpenAI-compatible endpoint; images through its model-run endpoint,
+ * Chat goes through Workers AI's OpenAI-compatible endpoint. Images through its model-run endpoint,
  * which returns the picture as base64 inside Cloudflare's usual { success, result } envelope. The
  * free plan includes a daily allowance, so the live demo runs without a credit card.
  */

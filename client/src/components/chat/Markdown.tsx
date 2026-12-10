@@ -2,7 +2,7 @@
  * PinLoft: Markdown.
  *
  * Renders a reply's Markdown with GitHub extensions (tables, task lists, strikethrough). Raw HTML
- * in a reply is shown as text, never run, and unsafe link protocols are removed; links open in a
+ * in a reply is shown as text, never run, and unsafe link protocols are removed. Links open in a
  * new tab, and code blocks get a header with the language and a copy button.
  */
 
@@ -52,7 +52,7 @@ const components: Components = {
 };
 
 /**
- * A reply rendered from Markdown; memoized so a long conversation does not re-render every reply
+ * A reply rendered from Markdown. Memoized so a long conversation does not re-render every reply
  * while a new one streams. Loaded on its own (see LazyMarkdown), since the first screen needs none.
  */
 const Markdown = memo(function Markdown({ text }: { text: string }) {

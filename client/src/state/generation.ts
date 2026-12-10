@@ -54,7 +54,7 @@ interface GenerationState {
   regenerate: (conversationId: string) => void;
   /** Tries the failed reply again. */
   retry: () => void;
-  /** Stops the reply; text written so far is kept and marked as stopped. */
+  /** Stops the reply. Text written so far is kept and marked as stopped. */
   stop: () => void;
   dismissFailure: () => void;
 }
@@ -288,8 +288,8 @@ export const useGeneration = create<GenerationState>((set, get) => {
 // --- Context ---
 /**
  * Builds the messages sent with a chat request: the persona's instruction, then as many recent
- * text messages as the shared limits allow. Image requests and generated pictures are left out;
- * text models cannot see them.
+ * text messages as the shared limits allow. Image requests and generated pictures are left out.
+ * Text models cannot see them.
  */
 export function buildContext(
   instruction: string,

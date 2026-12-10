@@ -1,6 +1,6 @@
 # PinLoft contract (`@pinloft/shared`)
 
-The agreement between the [PinLoft client](../client/README.md) and the [PinLoft API](../server/README.md): every request, response, stream event, error code, and size limit, defined once as Zod schemas and constants. The server validates request bodies with these schemas; the client validates every response and every stream event with the same ones. A change that would break one side fails a test or the type check, not a user.
+The agreement between the [PinLoft client](../client/README.md) and the [PinLoft API](../server/README.md): every request, response, stream event, error code, and size limit, defined once as Zod schemas and constants. The server validates request bodies with these schemas. The client validates every response and every stream event with the same ones. A change that would break one side fails a test or the type check, not a user.
 
 [Usage](#usage) · [Schemas](#schemas) · [Limits](#limits) · [Server-Sent Events](#server-sent-events) · [Changing the contract](#changing-the-contract) · [Tests](#tests)
 
@@ -54,7 +54,7 @@ Request schemas are **strict objects**: a field the server does not know is refu
 - `formatSseData(payload)` turns one JSON payload into an event (`data: {...}\n\n`).
 - `readSseData(stream)` is an async generator that yields the data of each event in a byte stream. Chunks can split anywhere, so it buffers until an event is complete, decodes with `TextDecoder` in streaming mode (a Hebrew letter or an emoji split between two chunks stays intact), accepts `\n`, `\r\n`, and `\r` line endings, joins multi-line data, and skips comments and other fields.
 
-The server uses `readSseData` on its AI provider's stream and `formatSseData` on its own; the client reads the server's stream with the same `readSseData`.
+The server uses `readSseData` on its AI provider's stream and `formatSseData` on its own. The client reads the server's stream with the same `readSseData`.
 
 ## Changing the contract
 
@@ -67,9 +67,9 @@ Adding an optional field to a response is safe for clients already open. Renamin
 
 ## Tests
 
-| File                     | Tests | What it checks                                                                                                                                                  |
-| ------------------------ | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tests/contract.test.ts` | 7     | Requests the client sends are accepted; what must never reach a provider is refused; the SSE reader across split chunks, CRLF, comments, and multi-byte letters |
-| `tests/copy.test.ts`     | 1     | App text, API messages, and the READMEs use plain hyphens, never en or em dashes                                                                                |
+| File                     | Tests | What it checks                                                                                                                                                                |
+| ------------------------ | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/contract.test.ts` | 7     | Requests the client sends are accepted, and what must never reach a provider is refused. The SSE reader is tested across split chunks, CRLF, comments, and multi-byte letters |
+| `tests/copy.test.ts`     | 1     | App text, API messages, and the READMEs use plain hyphens, never en or em dashes                                                                                              |
 
-Some tests run several cases each; Vitest reports 16 in all.
+Some tests run several cases each, so Vitest reports 16 in all.

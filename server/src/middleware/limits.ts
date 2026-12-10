@@ -2,7 +2,7 @@
  * PinLoft: usage limits.
  *
  * Two layers protect the provider allowance of a public demo. Per-address rate limits stop one
- * visitor from sending a burst; the daily budget caps the whole server, so the free allowance
+ * visitor from sending a burst. The daily budget caps the whole server, so the free allowance
  * cannot be used up by one busy day. The budget lives in memory: it resets at midnight UTC and when
  * the server restarts, which is enough for a single-instance demo.
  */
@@ -41,7 +41,7 @@ export const rateLimits = {
 export type BudgetKind = "chat" | "image";
 
 /**
- * Creates a server-wide counter of requests per UTC day; a limit of 0 means no limit.
+ * Creates a server-wide counter of requests per UTC day. A limit of 0 means no limit.
  */
 export function createDailyBudget(
   limits: Record<BudgetKind, number>,

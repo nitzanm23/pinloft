@@ -20,7 +20,7 @@ import type { AiProvider, GeneratedImage, ImageInput } from "./types.ts";
 
 export interface HuggingFaceOptions {
   token: string;
-  /** Which partner provider runs image models; "auto" lets Hugging Face choose. */
+  /** Which partner provider runs image models. "auto" lets Hugging Face choose. */
   imageProvider: string;
   fetch?: typeof fetch;
 }
@@ -52,7 +52,7 @@ export function createHuggingFaceProvider(
             provider: options.imageProvider,
             model,
             inputs: prompt,
-            // Distilled "schnell" models need only a few steps; full models need more
+            // Distilled "schnell" models need only a few steps. Full models need more
             parameters: {
               num_inference_steps: /schnell/i.test(model) ? 4 : 28,
             },

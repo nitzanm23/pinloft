@@ -18,11 +18,11 @@ npm run dev:server   # the API alone on http://localhost:3001, restarting on cha
 
 `npm run dev` starts the API and the client together. Without a `server/.env`, or with `AI_PROVIDER=mock`, the API runs the **mock provider**: no account, no key, and replies that explain what happened to the request instead of answering it.
 
-Node runs the TypeScript directly (type stripping, Node 22.18+ or 24), so there is no build step and no compiled copy. `server/.env` is read by `src/index.ts` when the file exists; variables already set in the environment, as on Render, take precedence. After editing `.env`, restart the server.
+Node runs the TypeScript directly (type stripping, Node 22.18+ or 24), so there is no build step and no compiled copy. `server/.env` is read by `src/index.ts` when the file exists. Variables already set in the environment, as on Render, take precedence. After editing `.env`, restart the server.
 
 ## Settings
 
-Every setting is read once at startup by [`src/config.ts`](src/config.ts) and validated with Zod; a wrong value stops the server with a message that names it. [`.env.example`](.env.example) lists them all.
+Every setting is read once at startup by [`src/config.ts`](src/config.ts) and validated with Zod. A wrong value stops the server with a message that names it. [`.env.example`](.env.example) lists them all.
 
 | Variable                                        | Default             | Purpose                                                                                                      |
 | ----------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -33,7 +33,7 @@ Every setting is read once at startup by [`src/config.ts`](src/config.ts) and va
 | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` |                     | Required for `cloudflare`                                                                                    |
 | `HF_TOKEN`                                      |                     | Required for `huggingface`                                                                                   |
 | `HF_IMAGE_PROVIDER`                             | `auto`              | Which Hugging Face partner runs image models                                                                 |
-| `CHAT_MODELS`, `IMAGE_MODELS`                   | the provider's list | Comma-separated model ids; the first is the default                                                          |
+| `CHAT_MODELS`, `IMAGE_MODELS`                   | the provider's list | Comma-separated model ids. The first is the default                                                          |
 | `DAILY_CHAT_LIMIT`, `DAILY_IMAGE_LIMIT`         | `400`, `60`         | Requests the whole server accepts per day (`0` for no limit)                                                 |
 
 ## How a request flows
@@ -75,7 +75,7 @@ Controllers know nothing about Cloudflare or Hugging Face: they call an `AiProvi
 | GET    | `/api/health` |                                      | `{ "status": "ok" }`, `Cache-Control: no-store`              |
 | GET    | `/api/config` |                                      | The provider and the chat and image models it offers         |
 | POST   | `/api/chat`   | `{ messages, model?, temperature? }` | `text/event-stream`: `start`, `delta`..., then `done`        |
-| POST   | `/api/images` | `{ prompt, model? }`                 | The image bytes with their real type; the model in `X-Model` |
+| POST   | `/api/images` | `{ prompt, model? }`                 | The image bytes with their real type. The model in `X-Model` |
 
 The shapes are defined once, in [`@pinloft/shared`](../shared/README.md). A chat stream sends one JSON payload per event:
 
@@ -91,7 +91,7 @@ data: {"type":"done","finishReason":"stop"}
 
 ### Errors
 
-Every error is `{ "error": { "code": "...", "message": "..." } }`, with a message written for the person using the app. Raw provider responses are logged, never sent. A failure before the first byte is an ordinary HTTP error; a failure mid-reply arrives as a final `{"type":"error",...}` event, because the status was already sent.
+Every error is `{ "error": { "code": "...", "message": "..." } }`, with a message written for the person using the app. Raw provider responses are logged, never sent. A failure before the first byte is an ordinary HTTP error. A failure mid-reply arrives as a final `{"type":"error",...}` event, because the status was already sent.
 
 | Code                | Status | When                                                       |
 | ------------------- | ------ | ---------------------------------------------------------- |
@@ -106,7 +106,7 @@ Every error is `{ "error": { "code": "...", "message": "..." } }`, with a messag
 | `provider_auth`     | 503    | The provider rejected the key (401, 403)                   |
 | `provider_quota`    | 503    | The provider's allowance or credits are used up (402)      |
 | `provider_timeout`  | 504    | The provider took too long                                 |
-| `internal_error`    | 500    | A bug; logged with its stack                               |
+| `internal_error`    | 500    | A bug. Logged with its stack                               |
 
 ## Providers
 
@@ -136,7 +136,7 @@ The demo is public, so the API protects its free allowances and its visitors:
 - **Rate limits** per address ([express-rate-limit](https://github.com/express-rate-limit/express-rate-limit)): 120 API requests, 20 chats, and 6 images per minute.
 - **A daily budget** for the whole server, so one busy day cannot use up the provider's free allowance. It resets at midnight UTC.
 - **Validation** with the shared schemas: strict objects, size limits on every string and list, a 128 KB body limit.
-- **CORS** allows only the configured origins; **Helmet** sets the security headers; image answers carry their own `Content-Security-Policy`.
+- **CORS** allows only the configured origins, **Helmet** sets the security headers, and image answers carry their own `Content-Security-Policy`.
 - **`trust proxy`** is set from `TRUST_PROXY`, so limits count visitors, not Render's proxy.
 - **Request logs** record method, path, status, and duration, never bodies.
 
@@ -149,8 +149,8 @@ The demo is public, so the API protects its free allowances and its visitors:
 | `tests/api.test.ts`       | 11    | The real Express app: health and config (no secrets), streaming, validation, error translation, a failure mid-reply, cancellation, images, limits, CORS |
 | `tests/providers.test.ts` | 13    | The OpenAI-compatible stream and its JSON fallback, Cloudflare's image envelope, Hugging Face's errors, the mock provider, the configuration            |
 
-Some tests run several cases each; Vitest reports 29 in all.
+Some tests run several cases each, so Vitest reports 29 in all.
 
 ## Deployment
 
-[`render.yaml`](../render.yaml) at the root describes the service as a Render Blueprint: Node 24, installing and starting only the server workspace, the health check at `/api/health`, `TRUST_PROXY=1`, the daily limits, and the Cloudflare keys entered in the dashboard (never in the repository). Render redeploys only when `server/`, `shared/`, the root `package.json`, the lockfile, or `render.yaml` change. On the free plan the instance sleeps after 15 minutes without requests; the client shows that it is waking the server.
+[`render.yaml`](../render.yaml) at the root describes the service as a Render Blueprint: Node 24, installing and starting only the server workspace, the health check at `/api/health`, `TRUST_PROXY=1`, the daily limits, and the Cloudflare keys entered in the dashboard (never in the repository). Render redeploys only when `server/`, `shared/`, the root `package.json`, the lockfile, or `render.yaml` change. On the free plan the instance sleeps after 15 minutes without requests. The client shows that it is waking the server.

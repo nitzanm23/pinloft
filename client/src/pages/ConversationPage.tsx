@@ -3,7 +3,7 @@
  *
  * One conversation, or a new one at "/" that is created by its first message: the studio. The
  * messages scroll above the composer and follow a streaming reply while the reader is at the
- * bottom; scrolling up to read stops the following, and a button brings it back. The wall of
+ * bottom. Scrolling up to read stops the following, and a button brings it back. The wall of
  * pinned pictures and replies stands beside the conversation on wide screens and behind a tab on
  * narrow ones, and the whole studio takes on the light of the conversation's persona.
  */
@@ -36,7 +36,7 @@ import { useSettings } from "../state/settings.ts";
 import { useUi } from "../state/ui.ts";
 
 /**
- * The page for "/" and "/c/:id"; an unknown id returns to a new conversation.
+ * The page for "/" and "/c/:id". An unknown id returns to a new conversation.
  */
 export default function ConversationPage() {
   const { id } = useParams();
@@ -66,9 +66,9 @@ function Conversation({ id }: { id: string | null }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [following, setFollowing] = useState(true);
   const [view, setView] = useState<View>("conversation");
-  /** The message the wall asked to show; a new object each time, so the same one can repeat. */
+  /** The message the wall asked to show. A new object each time, so the same one can repeat. */
   const [spot, setSpot] = useState<{ messageId: string } | null>(null);
-  // Wide screens show the wall beside the conversation; narrow ones switch with tabs
+  // Wide screens show the wall beside the conversation. Narrow ones switch with tabs
   const wide = useMediaQuery("(min-width: 80rem)");
   const scroller = useRef<HTMLDivElement>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
@@ -438,7 +438,7 @@ function Pending({ text, mode, prompt }: PendingProps) {
         </figcaption>
       </figure>
     );
-  // The reply is formatted as it arrives; the cursor follows the last block (see .streaming)
+  // The reply is formatted as it arrives. The cursor follows the last block (see .streaming)
   return (
     <div className="reply streaming" aria-busy="true">
       {text ? <Markdown text={text} /> : <p />}
@@ -451,7 +451,7 @@ function ConnectionNotice() {
   const status = useServer((state) => state.status);
   const connect = useServer((state) => state.connect);
 
-  // A normal connection takes a moment and needs no note (the sidebar shows it); a note that came
+  // A normal connection takes a moment and needs no note (the sidebar shows it). A note that came
   // and went would shift the page
   if (status === "connecting" || status === "online") return null;
 
@@ -459,7 +459,7 @@ function ConnectionNotice() {
     <Notice
       text={
         status === "waking"
-          ? "Waking the server. The free host pauses it when nobody is using it; it is usually ready within a minute."
+          ? "Waking the server. The free host pauses it when nobody is using it. It is usually ready within a minute."
           : "Can't reach the PinLoft server right now."
       }
     >

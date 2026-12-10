@@ -61,10 +61,10 @@ Generated pictures are kept in IndexedDB (database `pinloft`, store `images`), b
 
 ## The studio
 
-- **The wall.** Every conversation has one. Pictures are pinned as they arrive; **Pin to wall** pins a whole reply, and selecting part of a reply turns the button into **Pin selection**, which keeps just that passage (up to 600 characters, cut at a word). Items hang in conversation order; choosing one scrolls the conversation to it and lights it briefly. Removing a message, by regenerating it, removes its pins.
+- **The wall.** Every conversation has one. Pictures are pinned as they arrive. **Pin to wall** pins a whole reply, and selecting part of a reply turns the button into **Pin selection**, which keeps just that passage (up to 600 characters, cut at a word). Items hang in conversation order, and choosing one scrolls the conversation to it and lights it briefly. Removing a message, by regenerating it, removes its pins.
 - **Two layouts.** At 1280 px and wider the wall stands beside the conversation as a complementary region. Narrower screens show **Conversation** and **Wall** as ARIA tabs. The choice is made with `useMediaQuery` rather than CSS alone, because it changes the roles screen readers hear, not only the layout.
 - **Persona light.** Each built-in persona has a color: a soft light at the top of the conversation, the pins on the wall, a dot beside the conversation in the sidebar. Custom personas share slate. The colors are only used for light and graphics, never text, and each keeps a 3:1 contrast against its background in both themes.
-- **Developing pictures.** A picture that has just arrived develops like an instant photo; one opened later is already developed. While it is being made, its frame shows moving film.
+- **Developing pictures.** A picture that has just arrived develops like an instant photo. One opened later is already developed. While it is being made, its frame shows moving film.
 
 ## Design system
 
@@ -80,13 +80,13 @@ The tokens are CSS variables in [`styles/index.css`](src/styles/index.css), swit
 | `--paper`         | `#fffefb`   | `#e4e8e1`   | Polaroids and notes, light in both themes |
 | `--persona`       | per persona | per persona | Light and pins                            |
 
-Three typefaces, each with one role, self-hosted with Fontsource: **Instrument Sans** for the interface, **Literata** for replies (they read like a page) and wall notes, and **Caveat** only for the handwriting on polaroids. Motion is limited to the developing picture, the streaming cursor, and the spotlight after choosing a wall item; `prefers-reduced-motion` turns all of it off.
+Three typefaces, each with one role, self-hosted with Fontsource: **Instrument Sans** for the interface, **Literata** for replies (they read like a page) and wall notes, and **Caveat** only for the handwriting on polaroids. Motion is limited to the developing picture, the streaming cursor, and the spotlight after choosing a wall item, and `prefers-reduced-motion` turns all of it off.
 
 ## Accessibility
 
-- Keyboard first: Enter sends, Shift+Enter adds a line, Escape stops a reply; the tabs follow the ARIA pattern (arrow keys, Home, End, one tab stop).
+- Keyboard first: Enter sends, Shift+Enter adds a line, Escape stops a reply. The tabs follow the ARIA pattern (arrow keys, Home, End, one tab stop).
 - Native `<dialog>` for the drawer, settings, and confirmations: focus moves in and returns, Escape closes, the page behind is inert.
-- Every control has a visible or programmatic label; the pin buttons report their pressed state; a streaming reply is announced once, not word by word.
+- Every control has a visible or programmatic label. The pin buttons report their pressed state, and a streaming reply is announced once, not word by word.
 - [`eslint-plugin-jsx-a11y-x`](https://github.com/eslint-community/eslint-plugin-jsx-a11y-x) checks the JSX in every lint run. Its rules are switched off in two places only, each with a comment: the backdrop click that closes a dialog (Escape is the keyboard way) and `autofocus` on a dialog's safe Cancel button.
 - Layouts are checked from 320 px up, in both themes, in Chrome with Lighthouse and the Issues panel.
 
@@ -94,7 +94,7 @@ Three typefaces, each with one role, self-hosted with Fontsource: **Instrument S
 
 Tests render the real app in [happy-dom](https://github.com/capricorn86/happy-dom) with [Testing Library](https://testing-library.com/) and user-event, and answer `fetch` with responses built from the shared contract.
 
-**Why happy-dom and not jsdom:** the drawer and every dialog use the native `<dialog>` element. jsdom (checked with 31.0.1) defines `HTMLDialogElement` but not `showModal()` or `close()`, so it would need hand-written stand-ins that could hide real bugs; happy-dom implements them.
+**Why happy-dom and not jsdom:** the drawer and every dialog use the native `<dialog>` element. jsdom (checked with 31.0.1) defines `HTMLDialogElement` but not `showModal()` or `close()`, so it would need hand-written stand-ins that could hide real bugs, and happy-dom implements them.
 
 | File                       | Tests | What it checks                                                                                                                                                     |
 | -------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -103,7 +103,7 @@ Tests render the real app in [happy-dom](https://github.com/capricorn86/happy-do
 | `tests/data.test.ts`       | 12    | Saved data checked on load, a full storage, API errors and contract breaks, waking a sleeping server, export, titles, date groups                                  |
 | `tests/plain-text.test.ts` | 4     | Replies read as plain words on the wall: Markdown marks removed, tables row by row, words kept                                                                     |
 
-`tests/setup.ts` replaces the IndexedDB image store with an in-memory one ([`fake-image-store.ts`](tests/fake-image-store.ts)) and adds the jest-dom matchers. Some tests run several cases; Vitest reports 48 in all.
+`tests/setup.ts` replaces the IndexedDB image store with an in-memory one ([`fake-image-store.ts`](tests/fake-image-store.ts)) and adds the jest-dom matchers. Some tests run several cases each, so Vitest reports 48 in all.
 
 ## Build
 

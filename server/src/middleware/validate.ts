@@ -2,7 +2,7 @@
  * PinLoft: request validation.
  *
  * Checks a request body against a schema from the shared contract. A valid body replaces req.body
- * with the parsed value, so handlers only ever see data that passed; an invalid one is answered
+ * with the parsed value, so handlers only ever see data that passed. An invalid one is answered
  * with 400 and the first problem found.
  */
 

@@ -83,7 +83,7 @@ jobs:
 
       # Lighthouse measures the app connected to that API: a second build that differs from the
       # published one only in the API address. The build fails if Accessibility, Best Practices or
-      # SEO drop below 95; Performance is a warning only. The report link appears in the step log.
+      # SEO drop below 95. Performance is a warning only. The report link appears in the step log.
       - name: Run Lighthouse CI
         run: |
           npx vite build client --outDir dist-lighthouse --emptyOutDir
@@ -111,7 +111,7 @@ jobs:
       contents: read
       pages: read # let configure-pages read the Pages settings
     steps:
-      # The exact build that passed the checks above is published; it is not built a second time.
+      # The exact build that passed the checks above is published. It is not built a second time.
       - name: Download build
         uses: actions/download-artifact@v8
         with:
@@ -138,7 +138,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    # One deployment at a time; a deployment that has started is never cancelled.
+    # One deployment at a time. A deployment that has started is never cancelled.
     concurrency:
       group: pages
       cancel-in-progress: false

@@ -13,7 +13,7 @@ import type { ImageState } from "../../hooks/use-image-url.ts";
 interface PolaroidProps {
   image: ImageState;
   prompt: string;
-  /** Plays the develop animation; only for a picture that has just arrived. */
+  /** Plays the develop animation. Only for a picture that has just arrived. */
   develop?: boolean;
   /** Something pinned on top, such as the pushpin. */
   children?: ReactNode;

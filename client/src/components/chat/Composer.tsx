@@ -1,7 +1,7 @@
 /**
  * PinLoft: composer.
  *
- * Where a message is written. Chat or Image decides what Send does; the persona and model next to
+ * Where a message is written. Chat or Image decides what Send does. The persona and model next to
  * it apply to that mode. Enter sends, Shift+Enter adds a line, and Escape stops a reply that is
  * being written.
  */
@@ -32,7 +32,9 @@ interface ComposerProps {
   onSubmit: () => void;
   onStop: () => void;
   busy: boolean;
-  /** Why sending is not possible right now (for example, the server is offline); null when it is. */
+  /**
+   * Why sending is not possible right now (for example, the server is offline), or null when it is.
+   */
   blockedReason: string | null;
   personas: Persona[];
   personaId: string;

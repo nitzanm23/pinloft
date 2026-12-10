@@ -11,7 +11,7 @@ interface MarkProps {
 }
 
 /**
- * The PinLoft mark; decorative, so it is hidden from screen readers.
+ * The PinLoft mark. Decorative, so it is hidden from screen readers.
  */
 export function Mark({ size = 28, className }: MarkProps) {
   return (

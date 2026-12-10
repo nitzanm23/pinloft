@@ -11,7 +11,7 @@ import type { Mode } from "./model.ts";
 interface UiState {
   drawerOpen: boolean;
   settingsOpen: boolean;
-  /** Chat or Image; kept when moving between conversations. */
+  /** Chat or Image. Kept when moving between conversations. */
   mode: Mode;
   setDrawerOpen: (open: boolean) => void;
   setSettingsOpen: (open: boolean) => void;

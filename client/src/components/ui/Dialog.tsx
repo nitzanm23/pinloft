@@ -2,7 +2,7 @@
  * PinLoft: dialogs.
  *
  * Built on the native <dialog> element, which traps focus, closes with Escape, and returns focus
- * to the button that opened it. Dialog is the general shell; ConfirmDialog asks before something
+ * to the button that opened it. Dialog is the general shell. ConfirmDialog asks before something
  * that cannot be undone.
  */
 
@@ -111,7 +111,7 @@ export function ConfirmDialog({
       width="sm"
     >
       <div className="flex justify-end gap-2">
-        {/* autofocus is how HTML picks a dialog's first focus; Cancel is the safe choice */}
+        {/* autofocus is how HTML picks a dialog's first focus. Cancel is the safe choice */}
         {/* eslint-disable-next-line jsx-a11y-x/no-autofocus */}
         <Button autoFocus onClick={onClose}>
           Cancel

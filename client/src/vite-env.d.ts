@@ -1,7 +1,7 @@
 /**
  * PinLoft: build-time environment types.
  *
- * VITE_API_URL is the API's full address in production (set in CI); empty in development, where
+ * VITE_API_URL is the API's full address in production (set in CI). Empty in development, where
  * Vite forwards /api to the local server.
  */
 

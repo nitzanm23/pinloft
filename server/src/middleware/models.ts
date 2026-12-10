@@ -1,7 +1,7 @@
 /**
  * PinLoft: model check.
  *
- * A request may name a model, but only one the server offers; any other is refused before the
+ * A request may name a model, but only one the server offers. Any other is refused before the
  * provider is called. A request without a model gets the first one listed, the default.
  */
 
@@ -10,7 +10,7 @@ import type { ModelOption } from "@pinloft/shared";
 import { AppError } from "../errors.ts";
 
 /**
- * Finds a model the server offers; a missing id selects the default.
+ * Finds a model the server offers. A missing id selects the default.
  */
 export function findModel(
   requested: string | undefined,

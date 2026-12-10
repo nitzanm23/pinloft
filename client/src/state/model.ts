@@ -26,12 +26,12 @@ export const messageSchema = z.object({
   createdAt: z.string(),
   model: z.string().optional(),
   image: imageRefSchema.optional(),
-  /** "stopped": the user stopped the reply; "length": it reached the length limit. */
+  /** "stopped": the user stopped the reply. "length": it reached the length limit. */
   ending: z.enum(["stopped", "length"]).optional(),
 });
 
 // --- Pins ---
-/** The longest passage a pin keeps; a longer selection is cut at a word. */
+/** The longest passage a pin keeps. A longer selection is cut at a word. */
 export const MAX_PASSAGE_CHARS = 600;
 
 /**
@@ -41,7 +41,7 @@ export const MAX_PASSAGE_CHARS = 600;
 export const pinSchema = z.object({
   id: z.string().min(1),
   kind: z.enum(["image", "reply", "passage"]),
-  /** The message the pin came from; removing the message removes the pin. */
+  /** The message the pin came from. Removing the message removes the pin. */
   messageId: z.string().min(1),
   /** The selected words, for a passage only. */
   text: z

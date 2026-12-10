@@ -2,7 +2,7 @@
 #
 # In Render: New -> Blueprint -> connect this repository. Render reads this file, creates the web
 # service, and asks for the two values marked sync: false. Every push to main redeploys the API.
-# The free plan sleeps after 15 minutes without requests; the client shows a wake-up message while
+# The free plan sleeps after 15 minutes without requests. The client shows a wake-up message while
 # the first request starts it again (about a minute).
 
 services:

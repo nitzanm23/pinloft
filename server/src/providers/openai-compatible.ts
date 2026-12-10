@@ -18,7 +18,7 @@ export interface OpenAiCompatibleOptions {
   fetch?: typeof fetch;
 }
 
-/** The parts of a completion chunk this client reads; providers add more fields. */
+/** The parts of a completion chunk this client reads. Providers add more fields. */
 interface CompletionChunk {
   choices?: Array<{
     delta?: { content?: string | null };
@@ -57,7 +57,7 @@ export function createOpenAiCompatibleChat(options: OpenAiCompatibleOptions) {
     });
 
     if (!response.ok || !response.body) {
-      // The body may hold provider details; it is read only to free the connection
+      // The body may hold provider details. It is read only to free the connection
       await response.body?.cancel().catch(() => {});
       throw new ProviderError(
         response.status,
@@ -83,7 +83,7 @@ async function* fromStream(
     try {
       chunk = JSON.parse(data) as CompletionChunk;
     } catch {
-      continue; // A keep-alive or a malformed line; the next chunk carries on
+      continue; // A keep-alive or a malformed line. The next chunk carries on
     }
     if (chunk.error)
       throw new ProviderError(502, "The provider reported an error mid-stream");

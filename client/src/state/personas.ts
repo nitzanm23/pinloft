@@ -2,7 +2,7 @@
  * PinLoft: built-in personas.
  *
  * A persona is the instruction sent first in every request of a conversation. These five cover
- * the common jobs; people can add their own in Settings.
+ * the common jobs. People can add their own in Settings.
  */
 
 import type { Persona } from "./model.ts";
@@ -44,7 +44,7 @@ export const DEFAULT_PERSONA_ID = "balanced";
 
 /**
  * The light each persona casts: a CSS class that sets --persona (see styles/index.css). Built-in
- * personas have their own color; every custom persona shares a neutral slate.
+ * personas have their own color. Every custom persona shares a neutral slate.
  */
 export function personaTint(id: string): string {
   return BUILT_IN_PERSONAS.some((persona) => persona.id === id)

@@ -2,7 +2,7 @@
  * PinLoft: shared contract tests.
  *
  * The request schemas accept what the client sends and reject what the server must never pass to a
- * provider; the event-stream reader survives chunks that split anywhere.
+ * provider. The event-stream reader survives chunks that split anywhere.
  */
 
 import { describe, expect, it } from "vitest";

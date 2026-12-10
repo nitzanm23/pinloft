@@ -2,7 +2,7 @@
  * PinLoft: shared limits.
  *
  * The sizes both sides agree on. The client uses them to trim context and stop a request before it
- * is sent; the server enforces them on every request it receives.
+ * is sent. The server enforces them on every request it receives.
  */
 
 /** The most messages sent with one chat request, the system instruction included. */

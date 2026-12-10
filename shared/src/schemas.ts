@@ -2,7 +2,7 @@
  * PinLoft: API schemas.
  *
  * The single definition of every request and response between client and server. The server
- * validates each request body with these schemas; the client validates each response, so a change
+ * validates each request body with these schemas. The client validates each response, so a change
  * on one side that breaks the other fails a test instead of failing in the browser.
  */
 

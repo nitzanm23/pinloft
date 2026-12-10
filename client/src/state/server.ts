@@ -2,7 +2,7 @@
  * PinLoft: server connection.
  *
  * Connects to the API when the app opens and loads its configuration. A free host puts an idle
- * server to sleep, and the first request can take about a minute while it starts again; after a few
+ * server to sleep, and the first request can take about a minute while it starts again. After a few
  * seconds the status changes to "waking" so the interface can say what is happening, and only after
  * the full wait does it give up and offer to try again.
  */
@@ -19,7 +19,7 @@ interface ServerState {
   connect: () => Promise<void>;
 }
 
-/** Timings in milliseconds; exported so tests can shorten them. */
+/** Timings in milliseconds. Exported so tests can shorten them. */
 export const timing = {
   /** How long a normal answer may take before the status says the server is waking. */
   wakingAfter: 2_500,
@@ -56,7 +56,7 @@ export const useServer = create<ServerState>((set) => ({
           if (isCurrent()) set({ status: "online", config });
           return;
         } catch (error) {
-          // A 4xx means the server is awake but refuses; waiting will not help. A 5xx from the
+          // A 4xx means the server is awake but refuses. Waiting will not help. A 5xx from the
           // host's proxy is normal while the instance starts, so it is retried.
           if (
             error instanceof ApiError &&

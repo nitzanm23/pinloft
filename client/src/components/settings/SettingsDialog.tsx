@@ -2,7 +2,7 @@
  * PinLoft: settings.
  *
  * Appearance, how inventive replies are (temperature), custom personas, and clearing everything
- * this browser keeps. Changes apply at once; there is no Save button to forget.
+ * this browser keeps. Changes apply at once. There is no Save button to forget.
  */
 
 import clsx from "clsx";
@@ -189,7 +189,7 @@ export function SettingsDialog() {
             <p className="mt-1 text-[0.95rem] text-muted">
               Conversations and pictures are saved only in this browser.
               Messages are sent to the server and its AI provider to get a
-              reply; the server does not keep them.
+              reply. The server does not keep them.
             </p>
             <Button
               variant="secondary"

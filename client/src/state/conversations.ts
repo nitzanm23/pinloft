@@ -3,7 +3,7 @@
  *
  * Every conversation and its messages, newest first, saved in this browser as
  * pinloft:conversations:v1, together with each conversation's wall of pins. Pictures are not saved
- * here; messages point to them in the image store, and deleting a conversation deletes its
+ * here. Messages point to them in the image store, and deleting a conversation deletes its
  * pictures too.
  */
 
@@ -22,7 +22,7 @@ import { validatedStorage } from "./storage.ts";
 
 const savedSchema = z.object({ conversations: z.array(conversationSchema) });
 
-/** The longest automatic title; the full first message stays in the conversation. */
+/** The longest automatic title. The full first message stays in the conversation. */
 const TITLE_LENGTH = 60;
 
 interface ConversationsState {
@@ -31,7 +31,7 @@ interface ConversationsState {
   append: (id: string, message: Message) => void;
   /** Removes messages from index on (inclusive), and their pins, and returns them. */
   truncate: (id: string, index: number) => Message[];
-  /** Pins a picture, a whole reply, or (with text) a passage of one; returns the pin. */
+  /** Pins a picture, a whole reply, or (with text) a passage of one. Returns the pin. */
   pin: (
     id: string,
     input: { kind: Pin["kind"]; messageId: string; text?: string },
@@ -99,7 +99,7 @@ export const useConversations = create<ConversationsState>()(
         const conversation = get().conversations.find((item) => item.id === id);
         if (!conversation?.messages.some((message) => message.id === messageId))
           return undefined;
-        // A picture or a whole reply is pinned once; passages may repeat
+        // A picture or a whole reply is pinned once. Passages may repeat
         const existing = conversation.pins.find(
           (pin) => pin.kind === kind && pin.messageId === messageId,
         );

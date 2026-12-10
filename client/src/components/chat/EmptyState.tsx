@@ -2,7 +2,7 @@
  * PinLoft: empty state.
  *
  * What a new conversation shows before its first message: the pinned polaroid mark, a short
- * invitation, and four starters. Two write, two draw; choosing one fills the message box
+ * invitation, and four starters. Two write, two draw. Choosing one fills the message box
  * and switches the mode, and nothing is sent until the user presses Send.
  */
 

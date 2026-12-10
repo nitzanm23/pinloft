@@ -80,7 +80,7 @@ export function AppShell() {
             <TriangleAlert size={18} aria-hidden="true" className="shrink-0" />
             <p className="flex-1">
               This browser could not save your latest changes. Delete old
-              conversations to free space; until then, changes last only while
+              conversations to free space. Until then, changes last only while
               this tab is open.
             </p>
             <IconButton

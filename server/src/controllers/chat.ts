@@ -3,7 +3,7 @@
  *
  * Asks the provider for a reply and streams it to the browser as Server-Sent Events: start, then
  * delta after delta, then done. Problems found before the first byte (a rejected key, a missing
- * model) become ordinary JSON errors with an HTTP status, through the error middleware; a failure
+ * model) become ordinary JSON errors with an HTTP status, through the error middleware. A failure
  * mid-reply arrives as a final error event, since the status is already sent.
  */
 
@@ -59,7 +59,7 @@ export function createChatController(config: Config, provider: AiProvider) {
       }
       send({ type: "done", finishReason: reason });
     } catch (error) {
-      // A browser that left needs no answer; anything else is told what went wrong
+      // A browser that left needs no answer. Anything else is told what went wrong
       if (!res.destroyed) {
         const failure = toAppError(error);
         if (failure.code === "internal_error") console.error(error);

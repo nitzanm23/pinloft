@@ -3,7 +3,7 @@
  *
  * Tailwind CSS with the app's design tokens. Colors are CSS variables that switch with the theme,
  * exposed to Tailwind as utilities (bg-panel, text-muted, border-line). Components are styled with
- * utilities; this file holds the tokens, the base layer, the typography of AI replies (whose HTML
+ * utilities. This file holds the tokens, the base layer, the typography of AI replies (whose HTML
  * comes from Markdown and cannot carry classes), and the studio's materials: persona light, the
  * pegboard wall, polaroid paper, and the few animations.
  */
@@ -67,7 +67,7 @@
   color-scheme: dark;
 }
 
-/* Persona light: each built-in persona tints the studio its own color; custom personas share slate.
+/* Persona light: each built-in persona tints the studio its own color. Custom personas share slate.
    Used for light and pins, never for text, so each meets the 3:1 contrast of graphics. */
 .tint-balanced {
   --persona: #3157d5;
@@ -178,7 +178,7 @@
 }
 
 /* ========== REPLY TYPOGRAPHY ========== */
-/* AI replies are set in Literata, like a page to read; everything around them stays in the sans */
+/* AI replies are set in Literata, like a page to read. Everything around them stays in the sans */
 @layer components {
   .reply {
     font-family: var(--font-serif);
@@ -271,7 +271,7 @@
     font-size: 0.9rem;
   }
 
-  /* Cells wrap between words only; the table scrolls sideways when it is wider than the reply */
+  /* Cells wrap between words only. The table scrolls sideways when it is wider than the reply */
   .reply th,
   .reply td {
     border: 1px solid var(--line);

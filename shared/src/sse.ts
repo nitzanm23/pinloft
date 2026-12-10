@@ -2,7 +2,7 @@
  * PinLoft: Server-Sent Events.
  *
  * Writes and reads the text/event-stream format. The server reads its AI provider's stream with
- * readSseData and writes its own with formatSseData; the client reads the server's stream with the
+ * readSseData and writes its own with formatSseData. The client reads the server's stream with the
  * same readSseData. Chunks can split anywhere, even inside a line, so the reader buffers until a
  * full event has arrived.
  */
@@ -16,7 +16,7 @@ export function formatSseData(payload: unknown): string {
 
 /**
  * Yields the data of each event in a byte stream, in order. Comment lines and other fields are
- * skipped; an event with several data lines is joined with newlines, as the standard requires.
+ * skipped. An event with several data lines is joined with newlines, as the standard requires.
  */
 export async function* readSseData(
   stream: ReadableStream<Uint8Array>,

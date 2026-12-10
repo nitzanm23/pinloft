@@ -43,7 +43,7 @@
 
 ## 🎯 Overview
 
-**PinLoft** is a studio for thinking out loud with an AI model. You write, and the reply streams in word by word; switch to **Image**, describe a picture, and it develops in the conversation like an instant photo. Beside the conversation stands a **wall**: every picture is pinned there as it arrives, and any reply, or just the passage you selected, can be pinned next to it. Personas give each conversation a role and their own light, and you choose the model for each mode.
+**PinLoft** is a studio for thinking out loud with an AI model. You write, and the reply streams in word by word. Switch to **Image**, describe a picture, and it develops in the conversation like an instant photo. Beside the conversation stands a **wall**: every picture is pinned there as it arrives, and any reply, or just the passage you selected, can be pinned next to it. Personas give each conversation a role and their own light, and you choose the model for each mode.
 
 It is my first project with both sides of the web: a **React client** and an **Express API** that share one contract. The browser never holds an AI key. It talks only to the API, which validates every request, applies usage limits, streams the provider's answer back as Server-Sent Events, and turns provider failures into messages people can act on.
 
@@ -54,11 +54,11 @@ It is my first project with both sides of the web: a **React client** and an **E
 ## ✨ Features
 
 - **Streaming replies:** Answers appear word by word and are formatted as they arrive. **Stop** (or Escape) ends the reply, keeps what was written, and cancels the request all the way to the AI provider.
-- **A wall for what matters:** Pictures pin themselves; **Pin to wall** keeps a reply, and selecting part of one keeps just that passage. Choose anything on the wall to jump back to it in the conversation. On wide screens the wall stands beside the conversation; on phones it is one tab away.
+- **A wall for what matters:** Pictures pin themselves. **Pin to wall** keeps a reply, and selecting part of one keeps just that passage. Choose anything on the wall to jump back to it in the conversation. On wide screens the wall stands beside the conversation. On phones it is one tab away.
 - **Pictures that develop:** Describe an image and FLUX.1 schnell draws it. It arrives as a polaroid with the prompt handwritten below, develops on screen, and can be downloaded.
-- **Personas with their own light:** Five built-in personas plus your own, each tinting the studio and its pins its own color. Each conversation keeps its persona; models come from the server's list for each mode.
+- **Personas with their own light:** Five built-in personas plus your own, each tinting the studio and its pins its own color. Each conversation keeps its persona. Models come from the server's list for each mode.
 - **Conversations that stay yours:** Search, rename, export as Markdown, and delete. Everything stays in this browser.
-- **Recover from anything:** Failed replies explain what happened and offer **Try again** without repeating your message; **Regenerate** replaces the last answer.
+- **Recover from anything:** Failed replies explain what happened and offer **Try again** without repeating your message, and **Regenerate** replaces the last answer.
 - **Honest about the server:** The app says when the server is waking, offline, or busy with another reply, and what to do about it.
 - **Accessible and responsive:** Keyboard-first, native `<dialog>` for the drawer and dialogs, ARIA tabs on narrow screens, labelled controls, light, dark, or system theme, reduced motion respected, and a layout that works from 320 px up.
 
@@ -66,15 +66,15 @@ It is my first project with both sides of the web: a **React client** and an **E
 
 ## 🧠 Technical Highlights
 
-- **One contract, both sides:** The [`shared`](shared/README.md) package defines every request, response, stream event, error code, and size limit as Zod schemas. The server validates request bodies with them; the client validates every response and stream event. A change that breaks the other side fails the type check or a test, not a user.
+- **One contract, both sides:** The [`shared`](shared/README.md) package defines every request, response, stream event, error code, and size limit as Zod schemas. The server validates request bodies with them. The client validates every response and stream event. A change that breaks the other side fails the type check or a test, not a user.
 - **Streaming end to end:** `POST /api/chat` answers with `text/event-stream`. The server forwards each piece of the provider's stream as it arrives, and both sides read streams with the same parser, which handles chunks that split anywhere, even inside a Hebrew letter or an emoji.
-- **Cancellation that saves money:** Stopping a reply or closing the tab closes the connection; the server aborts its own request to the provider, so nobody pays for a reply nobody reads.
-- **A layered API:** [Routes](server/src/routes/api.ts) list each endpoint's gates in order (rate limit, schema, offered model, daily budget), controllers answer, and providers sit behind one `AiProvider` interface. Cloudflare Workers AI and Hugging Face share one OpenAI-compatible client; a mock provider runs everything with no account.
+- **Cancellation that saves money:** Stopping a reply or closing the tab closes the connection. The server aborts its own request to the provider, so nobody pays for a reply nobody reads.
+- **A layered API:** [Routes](server/src/routes/api.ts) list each endpoint's gates in order (rate limit, schema, offered model, daily budget), controllers answer, and providers sit behind one `AiProvider` interface. Cloudflare Workers AI and Hugging Face share one OpenAI-compatible client. A mock provider runs everything with no account.
 - **Keys stay on the server:** The client is built with only the API's address, and a build check fails if a key's name or a token pattern ever appears in the bundle.
 - **A public demo that protects itself:** Per-address rate limits, a server-wide daily budget, strict validation and size limits, a CORS allowlist, Helmet's security headers, and `trust proxy` set for Render.
 - **Waking a sleeping server:** The free API sleeps after 15 minutes. The client keeps one health request open while it starts, says "Waking the server" after a few seconds, and offers **Try again** only after the full wait.
 - **TypeScript without a build step on the server:** Node runs the API's TypeScript directly (type stripping), and `tsc` checks every type in CI.
-- **State outside the screens:** A reply keeps streaming when the page changes; saved data is versioned and validated with Zod when it loads, so a change in shape starts fresh instead of breaking the app.
+- **State outside the screens:** A reply keeps streaming when the page changes. Saved data is versioned and validated with Zod when it loads, so a change in shape starts fresh instead of breaking the app.
 
 Each package's README goes deeper: [client](client/README.md) (stores, the studio, design system, accessibility), [server](server/README.md) (settings, request flow, API and errors, providers, protection), and [shared](shared/README.md) (schemas, limits, the event-stream format).
 
@@ -190,7 +190,7 @@ npm run setup   # optional: creates server/.env, where a real provider's keys go
 npm run dev
 ```
 
-Then open `http://localhost:5173`; Vite forwards `/api` to the API on port 3001. For real answers, set `AI_PROVIDER=cloudflare` in `server/.env` with your account ID and API token (or `huggingface` with `HF_TOKEN`), and restart. The [server README](server/README.md#settings) lists every setting.
+Then open `http://localhost:5173`. Vite forwards `/api` to the API on port 3001. For real answers, set `AI_PROVIDER=cloudflare` in `server/.env` with your account ID and API token (or `huggingface` with `HF_TOKEN`), and restart. The [server README](server/README.md#settings) lists every setting.
 
 | Command              | Purpose                                                             |
 | -------------------- | ------------------------------------------------------------------- |
@@ -208,11 +208,11 @@ Then open `http://localhost:5173`; Vite forwards `/api` to the API on port 3001.
 
 The client and the API deploy separately, each from this repository.
 
-1. **AI provider:** In the Cloudflare dashboard, open **AI → Workers AI → Use REST API**, note the **account ID**, and create an **API token** with Workers AI permission. The free plan includes 10,000 neurons a day; no credit card is needed. (Hugging Face works too, but its Inference Providers now require PRO or purchased credits.)
+1. **AI provider:** In the Cloudflare dashboard, open **AI → Workers AI → Use REST API**, note the **account ID**, and create an **API token** with Workers AI permission. The free plan includes 10,000 neurons a day. No credit card is needed. (Hugging Face works too, but its Inference Providers now require PRO or purchased credits.)
 2. **API on Render:** **New → Blueprint**, connect this repository, and enter the account ID and token when asked. `render.yaml` sets the rest: Node 24, the health check, `CLIENT_ORIGIN`, `TRUST_PROXY`, and the daily limits. The API's address appears in the dashboard, for example `https://pinloft-api.onrender.com`.
 3. **Client on GitHub Pages:** In the repository, **Settings → Secrets and variables → Actions → Variables**, add `API_URL` with the API's address plus `/api`. Set **Settings → Pages → Source** to **GitHub Actions**, then push or re-run the workflow.
 
-Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): `npm run check`, the client build with `DEPLOY_BASE=/pinloft/` and the API address, `html-validate` on the built page, the API started with the mock provider, and Lighthouse CI against the app connected to it, which fails the run if Accessibility, Best Practices, or SEO drop below 95. On `main`, the verified build is deployed to GitHub Pages; Render redeploys the API when `server/` or `shared/` change.
+Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): `npm run check`, the client build with `DEPLOY_BASE=/pinloft/` and the API address, `html-validate` on the built page, the API started with the mock provider, and Lighthouse CI against the app connected to it, which fails the run if Accessibility, Best Practices, or SEO drop below 95. On `main`, the verified build is deployed to GitHub Pages. Render redeploys the API when `server/` or `shared/` change.
 
 ---
 

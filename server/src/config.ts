@@ -10,7 +10,7 @@ import { z } from "zod";
 import type { ModelOption, ProviderId } from "@pinloft/shared";
 
 // --- Default models ---
-// Every model is configurable (CHAT_MODELS, IMAGE_MODELS); the first one listed is the default.
+// Every model is configurable (CHAT_MODELS, IMAGE_MODELS). The first one listed is the default.
 const defaults: Record<
   ProviderId,
   { chat: ModelOption[]; image: ModelOption[] }

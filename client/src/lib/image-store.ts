@@ -2,7 +2,7 @@
  * PinLoft: image store.
  *
  * Generated images are kept in IndexedDB, which holds binary files and has far more room than
- * localStorage. A message stores only the image's id; the picture itself is read from here when
+ * localStorage. A message stores only the image's id. The picture itself is read from here when
  * the message is shown, and deleted with its conversation.
  */
 
@@ -57,7 +57,7 @@ export async function loadImage(id: string): Promise<Blob | undefined> {
 }
 
 /**
- * Deletes images by id; ids that are not stored are ignored.
+ * Deletes images by id. Ids that are not stored are ignored.
  */
 export async function deleteImages(ids: string[]): Promise<void> {
   if (!ids.length) return;

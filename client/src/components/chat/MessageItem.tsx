@@ -1,8 +1,8 @@
 /**
  * PinLoft: message.
  *
- * One turn of a conversation. The user's words sit in a compact card on the right; a reply reads
- * like a page, set in a serif; a generated picture arrives as a polaroid. Below a reply or picture
+ * One turn of a conversation. The user's words sit in a compact card on the right. A reply reads
+ * like a page, set in a serif. A generated picture arrives as a polaroid. Below a reply or picture
  * sit its tools: copy or download, pin, regenerate. Each message carries an anchor (m-<id>) so
  * the wall can bring it into view.
  */
@@ -125,7 +125,7 @@ function ImageReply({
   onRegenerate,
 }: MessageItemProps & { image: NonNullable<Message["image"]> }) {
   const image = useImageUrl(id);
-  // Decided once, when the picture first appears; a later visit shows it already developed
+  // Decided once, when the picture first appears. A later visit shows it already developed
   const [fresh] = useState(
     () => Date.now() - Date.parse(message.createdAt) < FRESH_MS,
   );
@@ -169,7 +169,7 @@ function Toolbar({ children }: { children: ReactNode }) {
   );
 }
 
-/** Pins or unpins the whole reply or picture; its pressed state says which. */
+/** Pins or unpins the whole reply or picture. Its pressed state says which. */
 function PinToggle({
   pinned,
   onPin,

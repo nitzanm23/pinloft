@@ -59,7 +59,7 @@ assert.ok(
 );
 
 // --- Scripts ---
-// Provider keys live on the server only; their variable names must never appear in the bundle
+// Provider keys live on the server only. Their variable names must never appear in the bundle
 const assets = readdirSync("dist/assets");
 for (const file of assets.filter((name) => name.endsWith(".js"))) {
   const code = readFileSync(`dist/assets/${file}`, "utf8");

@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
 
 const root = join(import.meta.dirname, "../..");
 
-/** Every source file under a folder; hidden files such as .DS_Store are skipped. */
+/** Every source file under a folder. Hidden files such as .DS_Store are skipped. */
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     if (name.startsWith(".")) return [];

@@ -2,7 +2,7 @@
  * PinLoft: sidebar.
  *
  * The brand, a new-conversation button, search, the conversation list grouped by when each was
- * last used, and the server status. Beside the conversation on wide screens; in a drawer on narrow
+ * last used, and the server status. Beside the conversation on wide screens. In a drawer on narrow
  * ones.
  */
 

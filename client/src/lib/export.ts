@@ -2,7 +2,7 @@
  * PinLoft: Markdown export.
  *
  * Turns a conversation into a Markdown file the user can keep or share. Pictures are listed by
- * their prompt; they are downloaded separately from the conversation.
+ * their prompt. They are downloaded separately from the conversation.
  */
 
 import type { Conversation } from "../state/model.ts";

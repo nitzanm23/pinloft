@@ -23,7 +23,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 /**
- * A text button; type defaults to "button" so it never submits a form by accident.
+ * A text button. Type defaults to "button" so it never submits a form by accident.
  */
 export function Button({
   variant = "secondary",
@@ -53,7 +53,7 @@ interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 /**
- * A square button showing only an icon; label is announced and shown as a tooltip.
+ * A square button showing only an icon. Label is announced and shown as a tooltip.
  */
 export function IconButton({
   label,

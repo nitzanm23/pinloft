@@ -35,7 +35,7 @@ export interface GeneratedImage {
 export interface AiProvider {
   /**
    * Starts a reply. Resolves once the provider has accepted the request, so a rejected key or an
-   * unknown model fails before the server starts streaming; the returned stream then yields the
+   * unknown model fails before the server starts streaming. The returned stream then yields the
    * reply as it is written.
    */
   streamChat(input: ChatInput): Promise<AsyncIterable<ChatChunk>>;

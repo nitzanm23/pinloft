@@ -3,7 +3,7 @@
  *
  * Everything pinned in a conversation, on a pegboard: generated pictures as polaroids (pinned
  * when they arrive) and replies or selected passages as paper notes. Items hang in the order they
- * appear in the conversation; choosing one shows it there, and each can be unpinned.
+ * appear in the conversation. Choosing one shows it there, and each can be unpinned.
  */
 
 import clsx from "clsx";
@@ -32,7 +32,7 @@ export function Wall({
 }: WallProps) {
   const messages = conversation?.messages ?? [];
   const order = new Map(messages.map((message, index) => [message.id, index]));
-  // Pins whose message is gone are skipped; the store removes them with their message anyway
+  // Pins whose message is gone are skipped. The store removes them with their message anyway
   const pins = (conversation?.pins ?? [])
     .filter((pin) => order.has(pin.messageId))
     .sort(

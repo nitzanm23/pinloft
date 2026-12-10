@@ -2,7 +2,7 @@
  * PinLoft: validated browser storage.
  *
  * A storage adapter for Zustand's persist middleware. Reading checks the saved value against a
- * schema and starts fresh if it does not match; writing reports a full or unavailable storage
+ * schema and starts fresh if it does not match. Writing reports a full or unavailable storage
  * instead of throwing, so the app keeps working in the open tab.
  */
 
@@ -11,7 +11,7 @@ import type { ZodType } from "zod";
 import { create } from "zustand";
 
 // --- Storage status ---
-/** Whether the last save failed; the app shell shows a warning while it is true. */
+/** Whether the last save failed. The app shell shows a warning while it is true. */
 export const useStorageStatus = create<{
   failed: boolean;
   dismiss: () => void;
@@ -39,7 +39,7 @@ export function validatedStorage<S>(schema: ZodType<S>): PersistStorage<S> {
         if (state.success && typeof saved.version === "number")
           return { state: state.data, version: saved.version };
       } catch {
-        // Not JSON; handled below like any other invalid value
+        // Not JSON. Handled below like any other invalid value
       }
       console.warn(`Saved data in "${name}" was not valid and was reset.`);
       return null;
@@ -59,7 +59,7 @@ export function validatedStorage<S>(schema: ZodType<S>): PersistStorage<S> {
       try {
         localStorage.removeItem(name);
       } catch {
-        // Storage is unavailable; there is nothing to remove
+        // Storage is unavailable. There is nothing to remove
       }
     },
   };

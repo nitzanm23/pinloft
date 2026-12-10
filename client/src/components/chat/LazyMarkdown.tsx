@@ -2,7 +2,7 @@
  * PinLoft: lazy Markdown.
  *
  * The Markdown renderer is about a third of the app's code, and an empty conversation needs none of
- * it. It loads in the background once the page is idle; until it arrives, a reply shows as plain
+ * it. It loads in the background once the page is idle. Until it arrives, a reply shows as plain
  * text with its line breaks.
  */
 

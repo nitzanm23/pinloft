@@ -1,7 +1,7 @@
 /**
  * PinLoft: plain text tests.
  *
- * The wall shows replies as plain words; Markdown marks must go and every word must stay.
+ * The wall shows replies as plain words. Markdown marks must go and every word must stay.
  */
 
 import { describe, expect, it } from "vitest";
