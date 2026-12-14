@@ -16,7 +16,6 @@ import { useGeneration } from "../../state/generation.ts";
 import type { Conversation } from "../../state/model.ts";
 import { useUi } from "../../state/ui.ts";
 import { Button, IconButton } from "../ui/Button.tsx";
-import { Mark } from "../ui/Mark.tsx";
 import { ServerStatus } from "./ServerStatus.tsx";
 
 interface SidebarProps {
@@ -48,10 +47,24 @@ export function Sidebar({ onClose }: SidebarProps) {
         <NavLink
           to="/"
           onClick={onClose}
-          className="flex items-center gap-2.5 rounded-lg"
+          aria-label="PinLoft"
+          className="flex items-center rounded-lg"
         >
-          <Mark size={30} />
-          <span className="text-xl font-semibold tracking-tight">PinLoft</span>
+          {/* The logo with dark lettering, or light lettering in the dark theme */}
+          <img
+            src={`${import.meta.env.BASE_URL}brand/logo.svg`}
+            width="123"
+            height="30"
+            alt=""
+            className="h-[30px] w-auto dark:hidden"
+          />
+          <img
+            src={`${import.meta.env.BASE_URL}brand/logo-dark.svg`}
+            width="123"
+            height="30"
+            alt=""
+            className="hidden h-[30px] w-auto dark:block"
+          />
         </NavLink>
         {onClose && (
           <IconButton label="Close conversations" onClick={onClose}>

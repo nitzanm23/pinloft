@@ -134,7 +134,7 @@ describe("conversations", () => {
     expect(
       within(nav)
         .getAllByRole("link")
-        .map((link) => link.textContent),
+        .map((link) => link.getAttribute("aria-label") ?? link.textContent),
     ).toEqual(["PinLoft", "Tell me about Paris"]);
 
     await user.click(
