@@ -1,6 +1,6 @@
 # CI/CD for PinLoft
 #
-# On every push to main:  check, build and validate  ->  package the client  ->  deploy to GitHub Pages
+# On every push to main:  check, build and validate  ->  package the client  ->  deploy to Pages
 # On every pull request:  check, build and validate only (nothing is published)
 #
 # The API is not deployed from here: Render builds it from render.yaml on every push to main.
@@ -57,8 +57,8 @@ jobs:
         run: npm run check
 
       # Builds client/dist for GitHub Pages and runs client/scripts/verify-build.mjs, which fails if
-      # the app shell, brand assets, icons, fonts, manifest, or sitemap are missing, or if a provider
-      # key could have reached the browser bundle.
+      # the app shell, brand assets, icons, fonts, manifest, or sitemap are missing, or if a
+      # provider key could have reached the browser bundle.
       - name: Build the client
         run: npm run build
         env:
