@@ -36,7 +36,7 @@
 </div>
 
 <p align="center">
-  <img src="./docs/demo.gif" alt="PinLoft demo on desktop: a reply streaming in, pinning a passage to the wall, an image developing like an instant photo, and the dark theme" width="100%" />
+  <img src="./docs/demo.gif" alt="PinLoft demo on desktop: a reply streaming in, pinning a passage to the wall, an image developing like an instant photo, and the dark theme" width="640" />
 </p>
 
 ---
