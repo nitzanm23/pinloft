@@ -193,7 +193,7 @@ export const useGeneration = create<GenerationState>((set, get) => {
     }
     const store = useConversations.getState();
     store.append(conversationId, reply);
-    // A new picture goes straight onto the conversation's wall
+    // A new picture goes straight onto the conversation's wall.
     if (reply.image)
       store.pin(conversationId, { kind: "image", messageId: reply.id });
   }
@@ -256,7 +256,7 @@ export const useGeneration = create<GenerationState>((set, get) => {
       const conversation = useConversations
         .getState()
         .conversations.find((item) => item.id === failure.conversationId);
-      // Only a conversation still waiting for its reply can be retried
+      // Only a conversation still waiting for its reply can be retried.
       if (conversation?.messages.at(-1)?.role === "user")
         void run(conversation, failure.mode);
       else set({ failure: null });
@@ -312,7 +312,7 @@ export function buildContext(
     kept.unshift({ role: item.role, content: item.content });
     chars += item.content.length;
   }
-  // A model expects the conversation to open with the user, not with a cut-off reply
+  // A model expects the conversation to open with the user, not with a cut-off reply.
   while (kept[0]?.role === "assistant") kept.shift();
   return [system, ...kept];
 }
@@ -334,7 +334,7 @@ function message(fields: Omit<Message, "id" | "createdAt">): Message {
     createdAt: new Date().toISOString(),
     ...fields,
   };
-  // Optional fields are left out rather than stored as undefined
+  // Optional fields are left out rather than stored as undefined.
   if (result.ending === undefined) delete result.ending;
   if (!result.model) delete result.model;
   return result;

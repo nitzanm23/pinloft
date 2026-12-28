@@ -44,7 +44,7 @@ export default function ConversationPage() {
     (state) => !id || state.conversations.some((item) => item.id === id),
   );
   if (!exists) return <Navigate to="/" replace />;
-  // A new key per conversation resets the draft and the scroll position
+  // A new key per conversation resets the draft and the scroll position.
   return <Conversation key={id ?? "new"} id={id ?? null} />;
 }
 
@@ -68,7 +68,7 @@ function Conversation({ id }: { id: string | null }) {
   const [view, setView] = useState<View>("conversation");
   /** The message the wall asked to show. A new object each time, so the same one can repeat. */
   const [spot, setSpot] = useState<{ messageId: string } | null>(null);
-  // Wide screens show the wall beside the conversation. Narrow ones switch with tabs
+  // Wide screens show the wall beside the conversation. Narrow ones switch with tabs.
   const wide = useMediaQuery("(min-width: 80rem)");
   const scroller = useRef<HTMLDivElement>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
@@ -112,13 +112,13 @@ function Conversation({ id }: { id: string | null }) {
 
   // --- Scrolling ---
   useEffect(() => {
-    // An empty conversation stays at the top, where its invitation starts
+    // An empty conversation stays at the top, where its invitation starts.
     if (!following || (!messages.length && !writingHere)) return;
     const element = scroller.current;
     element?.scrollTo({ top: element.scrollHeight });
   }, [following, messages.length, writingHere, failureHere]);
 
-  // A message chosen on the wall scrolls into view and glows briefly
+  // A message chosen on the wall scrolls into view and glows briefly.
   useEffect(() => {
     if (!spot) return;
     const element = document.getElementById(`m-${spot.messageId}`);
@@ -438,7 +438,7 @@ function Pending({ text, mode, prompt }: PendingProps) {
         </figcaption>
       </figure>
     );
-  // The reply is formatted as it arrives. The cursor follows the last block (see .streaming)
+  // The reply is formatted as it arrives. The cursor follows the last block (see .streaming).
   return (
     <div className="reply streaming" aria-busy="true">
       {text ? <Markdown text={text} /> : <p />}
@@ -452,7 +452,7 @@ function ConnectionNotice() {
   const connect = useServer((state) => state.connect);
 
   // A normal connection takes a moment and needs no note (the sidebar shows it). A note that came
-  // and went would shift the page
+  // and went would shift the page.
   if (status === "connecting" || status === "online") return null;
 
   return (

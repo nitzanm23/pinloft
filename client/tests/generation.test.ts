@@ -264,7 +264,7 @@ describe("regenerating and images", () => {
       model: "@cf/black-forest-labs/flux-1-schnell",
     });
     expect(savedImages.get(reply.image!.id)?.type).toBe("image/jpeg");
-    // A new picture goes straight onto the wall
+    // A new picture goes straight onto the wall.
     expect(conversations()[0]!.pins).toMatchObject([
       { kind: "image", messageId: reply.id },
     ]);

@@ -67,7 +67,7 @@ export const useConversations = create<ConversationsState>()(
 
       append(id, message) {
         set((state) => ({
-          // The conversation moves to the top of the list, like any recently used item
+          // The conversation moves to the top of the list, like any recently used item.
           conversations: moveToTop(state.conversations, id, (conversation) => ({
             ...conversation,
             messages: [...conversation.messages, message],
@@ -99,7 +99,7 @@ export const useConversations = create<ConversationsState>()(
         const conversation = get().conversations.find((item) => item.id === id);
         if (!conversation?.messages.some((message) => message.id === messageId))
           return undefined;
-        // A picture or a whole reply is pinned once. Passages may repeat
+        // A picture or a whole reply is pinned once. Passages may repeat.
         const existing = conversation.pins.find(
           (pin) => pin.kind === kind && pin.messageId === messageId,
         );

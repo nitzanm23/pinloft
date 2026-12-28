@@ -92,7 +92,7 @@ function WrittenReply({
           (selection ? (
             <button
               type="button"
-              // Keeps the selection (and focus) where it is while the pointer is down
+              // Keeps the selection (and focus) where it is while the pointer is down.
               onPointerDown={(event) => event.preventDefault()}
               onClick={() => {
                 onPin(selection);
@@ -125,7 +125,7 @@ function ImageReply({
   onRegenerate,
 }: MessageItemProps & { image: NonNullable<Message["image"]> }) {
   const image = useImageUrl(id);
-  // Decided once, when the picture first appears. A later visit shows it already developed
+  // Decided once, when the picture first appears. A later visit shows it already developed.
   const [fresh] = useState(
     () => Date.now() - Date.parse(message.createdAt) < FRESH_MS,
   );

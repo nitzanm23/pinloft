@@ -28,9 +28,9 @@ export async function* readSseData(
     while (true) {
       const { value, done } = await reader.read();
       if (done) break;
-      // stream: true keeps a character split across two chunks intact
+      // stream: true keeps a character split across two chunks intact.
       buffer += decoder.decode(value, { stream: true });
-      // Events end with a blank line; \r\n and \r are valid line endings too
+      // Events end with a blank line; \r\n and \r are valid line endings too.
       const events = buffer.split(/\r\n\r\n|\n\n|\r\r/);
       buffer = events.pop() ?? "";
       for (const event of events) {

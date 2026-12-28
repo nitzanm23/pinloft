@@ -59,7 +59,7 @@ assert.ok(
 );
 
 // --- Scripts ---
-// Provider keys live on the server only. Their variable names must never appear in the bundle
+// Provider keys live on the server only. Their variable names must never appear in the bundle.
 const assets = readdirSync("dist/assets");
 for (const file of assets.filter((name) => name.endsWith(".js"))) {
   const code = readFileSync(`dist/assets/${file}`, "utf8");
@@ -76,7 +76,7 @@ for (const file of assets.filter((name) => name.endsWith(".js"))) {
 
 // --- Fonts ---
 // Instrument Sans, Literata, and Caveat (the polaroid captions) are bundled from Fontsource;
-// without them the app falls back to system fonts
+// without them the app falls back to system fonts.
 for (const font of [
   "instrument-sans-latin-wght-",
   "literata-latin-wght-",

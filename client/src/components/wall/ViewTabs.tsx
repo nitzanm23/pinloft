@@ -29,7 +29,7 @@ interface ViewTabsProps {
 export function ViewTabs({ view, onChange: setView, pinCount }: ViewTabsProps) {
   const tabs = useRef<HTMLDivElement>(null);
 
-  // Arrow keys, Home, and End move between the tabs (the ARIA tabs pattern)
+  // Arrow keys, Home, and End move between the tabs (the ARIA tabs pattern).
   const onKeyDown = (event: React.KeyboardEvent) => {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();

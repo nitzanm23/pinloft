@@ -27,7 +27,7 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   {
     files: ["**/*.{ts,tsx,js,mjs}"],
-    // Node globals for the server, shared code, tests, scripts, and config files
+    // Node globals for the server, shared code, tests, scripts, and config files.
     languageOptions: { globals: globals.node },
     rules: {
       "@typescript-eslint/no-unused-vars": [
@@ -38,7 +38,7 @@ export default tseslint.config(
     },
   },
   {
-    // Browser globals only for the client app and its tests
+    // Browser globals only for the client app and its tests.
     files: ["client/src/**/*.{ts,tsx}", "client/tests/**/*.{ts,tsx}"],
     languageOptions: { globals: globals.browser },
   },

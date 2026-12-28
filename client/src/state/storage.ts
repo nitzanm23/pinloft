@@ -39,7 +39,7 @@ export function validatedStorage<S>(schema: ZodType<S>): PersistStorage<S> {
         if (state.success && typeof saved.version === "number")
           return { state: state.data, version: saved.version };
       } catch {
-        // Not JSON. Handled below like any other invalid value
+        // Not JSON. Handled below like any other invalid value.
       }
       console.warn(`Saved data in "${name}" was not valid and was reset.`);
       return null;
@@ -59,7 +59,7 @@ export function validatedStorage<S>(schema: ZodType<S>): PersistStorage<S> {
       try {
         localStorage.removeItem(name);
       } catch {
-        // Storage is unavailable. There is nothing to remove
+        // Storage is unavailable. There is nothing to remove.
       }
     },
   };

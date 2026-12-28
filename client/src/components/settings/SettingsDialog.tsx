@@ -236,7 +236,7 @@ function PersonaForm({
   );
   const nameInput = useRef<HTMLInputElement>(null);
 
-  // The form opens from "New persona" or "Edit": start in its first field
+  // The form opens from "New persona" or "Edit": start in its first field.
   useEffect(() => {
     nameInput.current?.focus();
   }, []);

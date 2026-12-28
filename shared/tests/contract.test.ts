@@ -134,7 +134,7 @@ describe("event stream", () => {
     );
     const stream = new ReadableStream<Uint8Array>({
       start(controller) {
-        // Split every 3 bytes: Hebrew letters take 2 bytes and the emoji 4
+        // Split every 3 bytes: Hebrew letters take 2 bytes and the emoji 4.
         for (let i = 0; i < bytes.length; i += 3)
           controller.enqueue(bytes.slice(i, i + 3));
         controller.close();

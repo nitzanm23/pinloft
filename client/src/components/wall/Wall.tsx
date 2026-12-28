@@ -32,7 +32,7 @@ export function Wall({
 }: WallProps) {
   const messages = conversation?.messages ?? [];
   const order = new Map(messages.map((message, index) => [message.id, index]));
-  // Pins whose message is gone are skipped. The store removes them with their message anyway
+  // Pins whose message is gone are skipped. The store removes them with their message anyway.
   const pins = (conversation?.pins ?? [])
     .filter((pin) => order.has(pin.messageId))
     .sort(
@@ -126,7 +126,7 @@ function WallItem({ pin, message, prompt, onShow, onUnpin }: WallItemProps) {
         )}
       </button>
       {/* Inside the card's corner: a button overflowing the item stops Chrome from balancing the
-          columns */}
+          columns. */}
       <button
         type="button"
         onClick={onUnpin}

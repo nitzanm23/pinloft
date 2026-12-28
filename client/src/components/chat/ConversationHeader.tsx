@@ -31,7 +31,7 @@ export function ConversationHeader({
   const [editing, setEditing] = useState(false);
   const titleInput = useRef<HTMLInputElement>(null);
 
-  // Rename was just pressed: move focus to the title and select it, ready to retype
+  // Rename was just pressed: move focus to the title and select it, ready to retype.
   useEffect(() => {
     if (editing) titleInput.current?.select();
   }, [editing]);

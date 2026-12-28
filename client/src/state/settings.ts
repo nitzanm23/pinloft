@@ -18,7 +18,7 @@ export type Theme = "system" | "light" | "dark";
 const settingsSchema = z.object({
   theme: z.enum(["system", "light", "dark"]),
   temperature: z.number().min(TEMPERATURE.min).max(TEMPERATURE.max),
-  /** null follows the server's default model */
+  /** null follows the server's default model. */
   chatModel: z.string().nullable(),
   imageModel: z.string().nullable(),
   personaId: z.string().min(1),

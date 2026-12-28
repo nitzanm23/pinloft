@@ -111,7 +111,7 @@ export function ConfirmDialog({
       width="sm"
     >
       <div className="flex justify-end gap-2">
-        {/* autofocus is how HTML picks a dialog's first focus. Cancel is the safe choice */}
+        {/* autofocus is how HTML picks a dialog's first focus. Cancel is the safe choice. */}
         {/* eslint-disable-next-line jsx-a11y-x/no-autofocus */}
         <Button autoFocus onClick={onClose}>
           Cancel

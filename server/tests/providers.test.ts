@@ -201,7 +201,7 @@ describe("Cloudflare Workers AI", () => {
 describe("Hugging Face", () => {
   it("returns the image from the inference client", async () => {
     const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a]);
-    // The client first asks the Hub which partner serves the model, then calls that partner
+    // The client first asks the Hub which partner serves the model, then calls that partner.
     const fetch = vi.fn(async (url: string | URL | Request) =>
       String(url).includes("expand[]=inferenceProviderMapping")
         ? Response.json({

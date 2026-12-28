@@ -25,7 +25,7 @@ interface CompletionChunk {
     message?: { content?: string | null };
     finish_reason?: string | null;
   }>;
-  /** Workers AI's own streaming format, accepted in case a model answers in it */
+  /** Workers AI's own streaming format, accepted in case a model answers in it. */
   response?: string;
   error?: unknown;
 }
@@ -57,7 +57,7 @@ export function createOpenAiCompatibleChat(options: OpenAiCompatibleOptions) {
     });
 
     if (!response.ok || !response.body) {
-      // The body may hold provider details. It is read only to free the connection
+      // The body may hold provider details. It is read only to free the connection.
       await response.body?.cancel().catch(() => {});
       throw new ProviderError(
         response.status,

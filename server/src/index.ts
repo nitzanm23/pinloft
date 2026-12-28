@@ -48,7 +48,7 @@ function shutdown(signal: string) {
   console.log(`${signal} received, closing the server`);
   server.close(() => process.exit(0));
   server.closeIdleConnections();
-  // Streams still open after ten seconds are cut so the host can restart
+  // Streams still open after ten seconds are cut so the host can restart.
   setTimeout(() => process.exit(0), 10_000).unref();
 }
 

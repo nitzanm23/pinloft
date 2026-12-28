@@ -32,7 +32,7 @@ export function createChatController(config: Config, provider: AiProvider) {
     const body = req.body as ChatRequest;
     const model = findModel(body.model, config.chatModels)!.id;
 
-    // The provider accepts or rejects the request before anything is streamed
+    // The provider accepts or rejects the request before anything is streamed.
     const reply = await provider.streamChat({
       model,
       messages: body.messages,
@@ -45,7 +45,7 @@ export function createChatController(config: Config, provider: AiProvider) {
       "Content-Type": "text/event-stream; charset=utf-8",
       "Cache-Control": "no-cache, no-transform",
       Connection: "keep-alive",
-      // Proxies such as nginx must pass each event on at once instead of buffering the reply
+      // Proxies such as nginx must pass each event on at once instead of buffering the reply.
       "X-Accel-Buffering": "no",
     });
     const send = (event: StreamEvent) => res.write(formatSseData(event));
@@ -59,7 +59,7 @@ export function createChatController(config: Config, provider: AiProvider) {
       }
       send({ type: "done", finishReason: reason });
     } catch (error) {
-      // A browser that left needs no answer. Anything else is told what went wrong
+      // A browser that left needs no answer. Anything else is told what went wrong.
       if (!res.destroyed) {
         const failure = toAppError(error);
         if (failure.code === "internal_error") console.error(error);

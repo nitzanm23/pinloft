@@ -33,7 +33,7 @@ export function createImageController(config: Config, provider: AiProvider) {
         "Content-Type": image.mimeType,
         "Cache-Control": "no-store",
         "X-Model": model,
-        // The bytes are only ever shown as an image, never run as a document
+        // The bytes are only ever shown as an image, never run as a document.
         "Content-Security-Policy":
           "default-src 'none'; style-src 'unsafe-inline'",
       })

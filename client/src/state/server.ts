@@ -50,7 +50,7 @@ export const useServer = create<ServerState>((set) => ({
         const left = timing.giveUpAfter - (Date.now() - started);
         if (left <= 0) break;
         try {
-          // A sleeping instance holds the request open while it starts, so one call can last long
+          // A sleeping instance holds the request open while it starts, so one call can last long.
           await checkHealth(AbortSignal.timeout(left));
           const config = await fetchConfig(AbortSignal.timeout(15_000));
           if (isCurrent()) set({ status: "online", config });

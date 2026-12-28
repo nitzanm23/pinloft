@@ -15,7 +15,7 @@ services:
     buildCommand: npm ci --workspace @pinloft/server --include-workspace-root
     startCommand: npm start --workspace @pinloft/server
     healthCheckPath: /api/health
-    # Only changes to the API or the shared contract redeploy it
+    # Only changes to the API or the shared contract redeploy it.
     buildFilter:
       paths:
         - server/**

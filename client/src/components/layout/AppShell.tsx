@@ -32,7 +32,7 @@ export function AppShell() {
     if (!drawerOpen && dialog.open) dialog.close();
   }, [drawerOpen]);
 
-  // The drawer closes when the window grows wide enough to show the sidebar
+  // The drawer closes when the window grows wide enough to show the sidebar.
   useEffect(() => {
     const wide = matchMedia("(min-width: 64rem)");
     const close = () => wide.matches && setDrawerOpen(false);

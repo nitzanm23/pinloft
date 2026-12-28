@@ -32,7 +32,7 @@ export function Sidebar({ onClose }: SidebarProps) {
   const openSettings = useUi((state) => state.setSettingsOpen);
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
-  // The sidebar can be on the page twice (beside the content and in the drawer), so ids are unique
+  // The sidebar can be on the page twice (beside the content and in the drawer), so ids are unique.
   const uid = useId();
 
   const groups = useMemo(
@@ -50,7 +50,7 @@ export function Sidebar({ onClose }: SidebarProps) {
           aria-label="PinLoft"
           className="flex items-center rounded-lg"
         >
-          {/* The logo with dark lettering, or light lettering in the dark theme */}
+          {/* The logo with dark lettering, or light lettering in the dark theme. */}
           <img
             src={`${import.meta.env.BASE_URL}brand/logo.svg`}
             width="123"
@@ -148,7 +148,7 @@ export function Sidebar({ onClose }: SidebarProps) {
                       )
                     }
                   >
-                    {/* The persona's color, the same light its conversation is shown in */}
+                    {/* The persona's color, the same light its conversation is shown in. */}
                     <span
                       aria-hidden="true"
                       className={clsx(

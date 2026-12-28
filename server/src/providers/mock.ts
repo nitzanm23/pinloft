@@ -82,7 +82,7 @@ async function* stream(
   delayMs: number,
   signal: AbortSignal,
 ): AsyncGenerator<ChatChunk> {
-  // Words keep their following spaces and newlines, so the joined stream is the exact text
+  // Words keep their following spaces and newlines, so the joined stream is the exact text.
   for (const piece of text.match(/\S+\s*/g) ?? []) {
     signal.throwIfAborted();
     if (delayMs) await new Promise((resolve) => setTimeout(resolve, delayMs));

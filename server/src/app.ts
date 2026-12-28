@@ -38,7 +38,7 @@ export function createApp({
   app.set("trust proxy", config.trustProxy);
 
   // --- Security ---
-  // A JSON API consumed from another origin (GitHub Pages), so responses may be read cross-origin
+  // A JSON API consumed from another origin (GitHub Pages), so responses may be read cross-origin.
   app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
   app.use(
     cors({

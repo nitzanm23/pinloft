@@ -16,7 +16,7 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ========== TOKENS ========== */
-/* Daylight in a loft: plaster walls, slate ink, a teal accent, and one patch of sunlight */
+/* Daylight in a loft: plaster walls, slate ink, a teal accent, and one patch of sunlight. */
 :root {
   --bg: #eef0ec;
   --panel: #f7f8f5;
@@ -33,7 +33,7 @@
   --danger-soft: #fbe9e7;
   --code-bg: #1d2630;
   --code-ink: #e7ecef;
-  /* The wall: a pale pegboard, and the paper that is pinned to it */
+  /* The wall: a pale pegboard, and the paper that is pinned to it. */
   --wall: #e3e7e0;
   --peg: #c5ccc2;
   --paper: #fffefb;
@@ -42,7 +42,7 @@
   color-scheme: light;
 }
 
-/* Night in the loft: the same materials under lamplight */
+/* Night in the loft: the same materials under lamplight. */
 [data-theme="dark"] {
   --bg: #141b23;
   --panel: #19222c;
@@ -132,7 +132,7 @@
     "Segoe UI", sans-serif;
   --font-serif:
     "Literata Variable", ui-serif, Georgia, "Times New Roman", serif;
-  /* Handwriting, only for the captions written on polaroids */
+  /* Handwriting, only for the captions written on polaroids. */
   --font-hand: "Caveat Variable", "Segoe Print", "Bradley Hand", cursive;
   --font-mono:
     ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -178,7 +178,7 @@
 }
 
 /* ========== REPLY TYPOGRAPHY ========== */
-/* AI replies are set in Literata, like a page to read. Everything around them stays in the sans */
+/* AI replies are set in Literata, like a page to read. Everything around them stays in the sans. */
 @layer components {
   .reply {
     font-family: var(--font-serif);
@@ -271,7 +271,7 @@
     font-size: 0.9rem;
   }
 
-  /* Cells wrap between words only. The table scrolls sideways when it is wider than the reply */
+  /* Cells wrap between words only. The table scrolls sideways when it is wider than the reply. */
   .reply th,
   .reply td {
     border: 1px solid var(--line);
@@ -288,7 +288,7 @@
 }
 
 /* ========== STREAMING CURSOR ========== */
-/* The one patch of sunlight while a reply is written */
+/* The one patch of sunlight while a reply is written. */
 @layer components {
   .caret {
     display: inline-block;
@@ -301,7 +301,7 @@
     animation: caret-glow 1.1s ease-in-out infinite;
   }
 
-  /* While a reply streams, the cursor sits at the end of its last block */
+  /* While a reply streams, the cursor sits at the end of its last block. */
   .streaming > :last-child::after {
     content: "";
     display: inline-block;
@@ -323,7 +323,7 @@
 
 /* ========== STUDIO MATERIALS ========== */
 @layer components {
-  /* Light from the loft window, tinted by the conversation's persona */
+  /* Light from the loft window, tinted by the conversation's persona. */
   .persona-light {
     background-image: radial-gradient(
       120% 55% at 50% -12%,
@@ -332,7 +332,7 @@
     );
   }
 
-  /* The wall: pegboard holes on a quiet ground */
+  /* The wall: pegboard holes on a quiet ground. */
   .pegboard {
     background-color: var(--wall);
     background-image: radial-gradient(
@@ -344,7 +344,7 @@
     background-position: 11px 11px;
   }
 
-  /* Paper on the wall: polaroids and pinned passages */
+  /* Paper on the wall: polaroids and pinned passages. */
   .paper {
     background: var(--paper);
     color: var(--paper-ink);
@@ -354,7 +354,7 @@
       0 12px 22px -14px rgb(15 20 25 / 0.55);
   }
 
-  /* A pushpin in the persona's color, with a highlight on its head */
+  /* A pushpin in the persona's color, with a highlight on its head. */
   .pushpin {
     position: absolute;
     top: -7px;
@@ -373,7 +373,7 @@
       inset 0 -2px 2px rgb(0 0 0 / 0.2);
   }
 
-  /* Items hang slightly askew, each a little differently, and straighten when handled */
+  /* Items hang slightly askew, each a little differently, and straighten when handled. */
   .wall-item {
     rotate: var(--tilt, 0deg);
     transition:
@@ -398,7 +398,7 @@
     translate: 0 -2px;
   }
 
-  /* A new picture develops like an instant photo */
+  /* A new picture develops like an instant photo. */
   .develop {
     animation: develop 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) both;
   }
@@ -414,7 +414,7 @@
     }
   }
 
-  /* The film while the picture is still being made */
+  /* The film while the picture is still being made. */
   .developing {
     background: linear-gradient(110deg, #2b302d 30%, #3c4440 50%, #2b302d 70%);
     background-size: 250% 100%;
@@ -426,7 +426,7 @@
     }
   }
 
-  /* A message reached from the wall glows briefly in the persona's color */
+  /* A message reached from the wall glows briefly in the persona's color. */
   .spotlight {
     border-radius: 0.75rem;
     animation: spotlight 1.8s ease-out;

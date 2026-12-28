@@ -147,7 +147,7 @@ export function Composer({
         </fieldset>
 
         {/* ========== PERSONA AND MODEL ========== */}
-        {/* On phones they take their own row under the mode and Send */}
+        {/* On phones they take their own row under the mode and Send. */}
         <div className="flex gap-2 max-sm:order-last max-sm:w-full">
           {mode === "chat" && (
             <Select

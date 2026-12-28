@@ -265,7 +265,7 @@ describe("the wall", () => {
     await user.click(pin);
     expect(pin).toHaveAttribute("aria-pressed", "true");
 
-    // The test window is narrower than the xl breakpoint, so the wall is a tab
+    // The test window is narrower than the xl breakpoint, so the wall is a tab.
     await user.click(screen.getByRole("tab", { name: /Wall/ }));
     const wall = screen.getByRole("tabpanel", { name: /Wall/ });
     expect(within(wall).getByText("1 pinned")).toBeInTheDocument();

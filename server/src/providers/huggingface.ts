@@ -52,7 +52,7 @@ export function createHuggingFaceProvider(
             provider: options.imageProvider,
             model,
             inputs: prompt,
-            // Distilled "schnell" models need only a few steps. Full models need more
+            // Distilled "schnell" models need only a few steps. Full models need more.
             parameters: {
               num_inference_steps: /schnell/i.test(model) ? 4 : 28,
             },
@@ -81,7 +81,7 @@ function toProviderError(error: unknown): unknown {
     error instanceof InferenceClientHubApiError
   )
     return new ProviderError(error.httpResponse.status, "Image request failed");
-  // No partner provider serves this model, or the model id is not valid
+  // No partner provider serves this model, or the model id is not valid.
   if (
     error instanceof InferenceClientRoutingError ||
     error instanceof InferenceClientInputError

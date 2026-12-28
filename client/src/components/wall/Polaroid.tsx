@@ -50,7 +50,7 @@ export function Polaroid({
           </p>
         )}
       </div>
-      {/* The clamp sits on the inner span so the padding below cannot show a cut third line */}
+      {/* The clamp sits on the inner span so the padding below cannot show a cut third line. */}
       <figcaption className="px-1 pt-2 pb-2.5 font-hand text-[1.2rem] leading-tight">
         <span className="line-clamp-2">{prompt}</span>
       </figcaption>
