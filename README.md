@@ -212,7 +212,7 @@ The client and the API deploy separately, each from this repository.
 2. **API on Render:** **New → Blueprint**, connect this repository, and enter the account ID and token when asked. `render.yaml` sets the rest: Node 24, the health check, `CLIENT_ORIGIN`, `TRUST_PROXY`, and the daily limits. The API's address appears in the dashboard, for example `https://pinloft-api.onrender.com`.
 3. **Client on GitHub Pages:** In the repository, **Settings → Secrets and variables → Actions → Variables**, add `API_URL` with the API's address plus `/api`. Set **Settings → Pages → Source** to **GitHub Actions**, then push or re-run the workflow.
 
-Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): `npm run check`, the client build with `DEPLOY_BASE=/pinloft/` and the API address, `html-validate` on the built page, the API started with the mock provider, and Lighthouse CI against the app connected to it, which fails the run if Accessibility, Best Practices, or SEO drop below 95. On `main`, the verified build is deployed to GitHub Pages. Render redeploys the API when `server/` or `shared/` change.
+Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): `npm run check`, the client build with `DEPLOY_BASE=/pinloft/` and the API address, `html-validate` on the built page, the API started with the mock provider, and Lighthouse CI against the app connected to it, which fails the run if Accessibility, Best Practices, or SEO drop below 95, if Performance drops below 80 on the median of three runs, or if a page's JavaScript outgrows its budget. On `main`, the verified build is deployed to GitHub Pages. Render redeploys the API when `server/` or `shared/` change.
 
 ---
 

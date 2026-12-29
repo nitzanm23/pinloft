@@ -83,7 +83,9 @@ jobs:
 
       # Lighthouse measures the app connected to that API: a second build that differs from the
       # published one only in the API address. The build fails if Accessibility, Best Practices or
-      # SEO drop below 95. Performance is a warning only. The report link appears in the step log.
+      # SEO drop below 95. Performance must reach 80 on the median of the three runs, and the
+      # JavaScript each page loads must stay within its budget. The report link appears in the step
+      # log.
       - name: Run Lighthouse CI
         run: |
           npx vite build client --outDir dist-lighthouse --emptyOutDir
