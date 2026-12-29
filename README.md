@@ -171,7 +171,7 @@ pinloft/
 ├── eslint.config.js    # one lint config for every package
 ├── render.yaml         # the API on Render: build, start, health check, environment
 ├── docs/               # README screenshots, demo GIF, signatures
-└── .github/            # CI workflow, Dependabot, html-validate and Lighthouse settings
+└── .github/            # CI workflow, Dependabot, html-validate, and Lighthouse settings
 ```
 
 Each package has its own `tsconfig.json` with the settings for where it runs (the browser and the DOM for the client, Node for the server), extending one shared `tsconfig.base.json`.
