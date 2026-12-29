@@ -1,7 +1,7 @@
 # CI/CD for PinLoft.
 #
-# On every push to main:  check, build and validate  ->  package the client  ->  deploy to Pages
-# On every pull request:  check, build and validate only (nothing is published).
+# On every push to main:  check, build, and validate  ->  package the client  ->  deploy to Pages
+# On every pull request:  check, build, and validate only (nothing is published).
 #
 # The API is not deployed from here: Render builds it from render.yaml on every push to main.
 #
