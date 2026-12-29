@@ -2,11 +2,12 @@
  * PinLoft: build check.
  *
  * Runs after "vite build" (npm run build) and fails the build if the app shell, brand assets,
- * icons, fonts, manifest, or sitemap are missing from dist/, or if an API key could have reached
- * the browser bundle.
+ * icons, fonts, manifest, or sitemap are missing from dist/, if an API key could have reached the
+ * browser bundle, or if the Content-Security-Policy would block an inline script.
  */
 
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 /** @typedef {{ purpose?: string }} ManifestIcon */
@@ -58,6 +59,23 @@ assert.ok(
   "The sitemap must list the published address",
 );
 
+// --- Content-Security-Policy ---
+// Every inline script must be allowed by its hash, and no inline script may run without one.
+const policy = html.match(
+  /http-equiv="Content-Security-Policy" content="([^"]+)"/,
+)?.[1];
+assert.ok(policy, "index.html lost its Content-Security-Policy");
+assert.doesNotMatch(policy, /'unsafe-eval'|script-src[^;]*'unsafe-inline'/);
+for (const [, code] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+  const hash = createHash("sha256")
+    .update(code ?? "")
+    .digest("base64");
+  assert.ok(
+    policy.includes(`'sha256-${hash}'`),
+    "The Content-Security-Policy does not allow an inline script",
+  );
+}
+
 // --- Scripts ---
 // Provider keys live on the server only. Their variable names must never appear in the bundle.
 const assets = readdirSync("dist/assets");
@@ -88,5 +106,5 @@ for (const font of [
   );
 
 console.log(
-  "Build verified: application shell, brand assets, icons, fonts, manifest, and sitemap.",
+  "Build verified: application shell, Content-Security-Policy, brand assets, icons, fonts, manifest, and sitemap.",
 );
