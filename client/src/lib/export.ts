@@ -61,3 +61,16 @@ export function downloadText(text: string, fileName: string): void {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+/**
+ * The file name for a conversation's export: its title in lowercase words joined by dashes,
+ * at most 50 characters, or "conversation" when nothing is left.
+ */
+export function exportFileName(title: string): string {
+  const slug = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 50);
+  return `${slug || "conversation"}.md`;
+}

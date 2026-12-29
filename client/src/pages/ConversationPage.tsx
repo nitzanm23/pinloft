@@ -9,21 +9,22 @@
  */
 
 import clsx from "clsx";
-import { ArrowDown, RotateCcw, TriangleAlert, X } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowDown } from "lucide-react";
+import { useRef, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router";
 import { Composer } from "../components/chat/Composer.tsx";
+import { ComposerNotice } from "../components/chat/ComposerNotice.tsx";
 import { ConversationHeader } from "../components/chat/ConversationHeader.tsx";
-import { EmptyState } from "../components/chat/EmptyState.tsx";
-import { LazyMarkdown as Markdown } from "../components/chat/LazyMarkdown.tsx";
-import { MessageItem } from "../components/chat/MessageItem.tsx";
+import { MessageList } from "../components/chat/MessageList.tsx";
 import { Credit } from "../components/layout/Credit.tsx";
 import { Button } from "../components/ui/Button.tsx";
 import { ConfirmDialog } from "../components/ui/Dialog.tsx";
 import { Wall } from "../components/wall/Wall.tsx";
 import { VIEW_IDS, ViewTabs, type View } from "../components/wall/ViewTabs.tsx";
+import { useFollowScroll } from "../hooks/use-follow-scroll.ts";
 import { useMediaQuery } from "../hooks/use-media-query.ts";
-import { downloadText, toMarkdown } from "../lib/export.ts";
+import { useSpotlight, type Spot } from "../hooks/use-spotlight.ts";
+import { downloadText, exportFileName, toMarkdown } from "../lib/export.ts";
 import { useConversations } from "../state/conversations.ts";
 import { useGeneration } from "../state/generation.ts";
 import {
@@ -48,13 +49,13 @@ export default function ConversationPage() {
   return <Conversation key={id ?? "new"} id={id ?? null} />;
 }
 
+/** The studio for one conversation: header, messages, composer, and wall. */
 function Conversation({ id }: { id: string | null }) {
   const navigate = useNavigate();
   const conversation = useConversations((state) =>
     state.conversations.find((item) => item.id === id),
   );
-  const { rename, remove, setPersona, pin, unpin } =
-    useConversations.getState();
+  const { rename, remove, setPersona, unpin } = useConversations.getState();
   const active = useGeneration((state) => state.active);
   const failure = useGeneration((state) => state.failure);
   const server = useServer();
@@ -64,13 +65,11 @@ function Conversation({ id }: { id: string | null }) {
 
   const [draft, setDraft] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [following, setFollowing] = useState(true);
   const [view, setView] = useState<View>("conversation");
   /** The message the wall asked to show. A new object each time, so the same one can repeat. */
-  const [spot, setSpot] = useState<{ messageId: string } | null>(null);
+  const [spot, setSpot] = useState<Spot>(null);
   // Wide screens show the wall beside the conversation. Narrow ones switch with tabs.
   const wide = useMediaQuery("(min-width: 80rem)");
-  const scroller = useRef<HTMLDivElement>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
 
   // --- Derived state ---
@@ -94,14 +93,9 @@ function Conversation({ id }: { id: string | null }) {
           ...(server.config?.image.models ?? []),
         ].find((m) => m.id === modelIdOf)?.label ?? modelIdOf.split("/").pop())
       : undefined;
-  const lastIndex = messages.length - 1;
   const pins = conversation?.pins ?? [];
   const tabbed = !wide && Boolean(conversation);
   const showing: View = tabbed ? view : "conversation";
-  const wholePin = (messageId: string) =>
-    pins.find(
-      (item) => item.messageId === messageId && item.kind !== "passage",
-    );
 
   const blockedReason =
     server.status !== "online"
@@ -110,32 +104,12 @@ function Conversation({ id }: { id: string | null }) {
         ? "Another conversation is getting its reply. Wait for it or stop it."
         : null;
 
-  // --- Scrolling ---
-  useEffect(() => {
-    // An empty conversation stays at the top, where its invitation starts.
-    if (!following || (!messages.length && !writingHere)) return;
-    const element = scroller.current;
-    element?.scrollTo({ top: element.scrollHeight });
-  }, [following, messages.length, writingHere, failureHere]);
-
-  // A message chosen on the wall scrolls into view and glows briefly.
-  useEffect(() => {
-    if (!spot) return;
-    const element = document.getElementById(`m-${spot.messageId}`);
-    if (!element) return;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    element.scrollIntoView({
-      block: "center",
-      behavior: still ? "auto" : "smooth",
-    });
-    element.focus({ preventScroll: true });
-    element.classList.remove("spotlight");
-    void element.offsetWidth; // restarts the animation when the same message is chosen again
-    element.classList.add("spotlight");
-    const done = () => element.classList.remove("spotlight");
-    element.addEventListener("animationend", done, { once: true });
-    return () => element.removeEventListener("animationend", done);
-  }, [spot]);
+  const { scroller, onScroll, following, follow } = useFollowScroll({
+    count: messages.length,
+    writing: writingHere,
+    failure: failureHere,
+  });
+  useSpotlight(spot);
 
   // --- Actions ---
   const send = () => {
@@ -144,7 +118,7 @@ function Conversation({ id }: { id: string | null }) {
       .send({ conversationId: id, text: draft, mode });
     if (!sentTo) return;
     setDraft("");
-    setFollowing(true);
+    follow();
     if (!id) navigate(`/c/${sentTo}`, { replace: true });
   };
 
@@ -177,13 +151,7 @@ function Conversation({ id }: { id: string | null }) {
               conversation,
               findPersona(conversation.personaId, settings.customPersonas).name,
             ),
-            `${
-              conversation.title
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, "-")
-                .replace(/^-|-$/g, "")
-                .slice(0, 50) || "conversation"
-            }.md`,
+            exportFileName(conversation.title),
           )
         }
         onDelete={() => setConfirmDelete(true)}
@@ -205,110 +173,18 @@ function Conversation({ id }: { id: string | null }) {
         >
           <div
             ref={scroller}
-            onScroll={(event) => {
-              const element = event.currentTarget;
-              setFollowing(
-                element.scrollHeight -
-                  element.scrollTop -
-                  element.clientHeight <
-                  80,
-              );
-            }}
+            onScroll={onScroll}
             className="persona-light relative min-h-0 flex-1 overflow-y-auto"
           >
-            <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-6 sm:px-6">
-              {!messages.length && !writingHere && (
-                <EmptyState onPick={pickStarter} />
-              )}
-
-              {messages.map((message, index) => (
-                <MessageItem
-                  key={message.id}
-                  message={message}
-                  prompt={
-                    message.image ? messages[index - 1]?.content : undefined
-                  }
-                  modelLabel={
-                    message.role === "assistant"
-                      ? modelLabel(message.model)
-                      : undefined
-                  }
-                  pinned={Boolean(wholePin(message.id))}
-                  onPin={
-                    conversation && message.role === "assistant"
-                      ? (passage) =>
-                          pin(conversation.id, {
-                            kind: passage
-                              ? "passage"
-                              : message.image
-                                ? "image"
-                                : "reply",
-                            messageId: message.id,
-                            text: passage,
-                          })
-                      : undefined
-                  }
-                  onUnpin={() => {
-                    const pinned = wholePin(message.id);
-                    if (conversation && pinned)
-                      unpin(conversation.id, pinned.id);
-                  }}
-                  onRegenerate={
-                    index === lastIndex &&
-                    message.role === "assistant" &&
-                    !active &&
-                    server.status === "online"
-                      ? () =>
-                          useGeneration.getState().regenerate(conversation!.id)
-                      : undefined
-                  }
-                />
-              ))}
-
-              {writingHere && (
-                <Pending
-                  text={writingHere.text}
-                  mode={writingHere.mode}
-                  prompt={messages[lastIndex]?.content ?? ""}
-                />
-              )}
-
-              {failureHere && (
-                <div
-                  role="alert"
-                  className="flex items-start gap-3 rounded-xl border border-danger/40 bg-danger-soft p-4"
-                >
-                  <TriangleAlert
-                    size={19}
-                    aria-hidden="true"
-                    className="mt-0.5 shrink-0 text-danger"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <p className="font-medium">The reply did not arrive</p>
-                    <p className="mt-1 text-[0.95rem] text-ink/85">
-                      {failureHere.message}
-                    </p>
-                    <Button
-                      size="sm"
-                      className="mt-3"
-                      disabled={server.status !== "online"}
-                      onClick={() => useGeneration.getState().retry()}
-                    >
-                      <RotateCcw size={15} aria-hidden="true" />
-                      Try again
-                    </Button>
-                  </div>
-                  <button
-                    type="button"
-                    aria-label="Dismiss"
-                    onClick={() => useGeneration.getState().dismissFailure()}
-                    className="cursor-pointer rounded-md p-1 text-muted hover:text-ink"
-                  >
-                    <X size={17} aria-hidden="true" />
-                  </button>
-                </div>
-              )}
-            </div>
+            <MessageList
+              conversation={conversation}
+              writing={writingHere}
+              failure={failureHere}
+              canRegenerate={!active && server.status === "online"}
+              online={server.status === "online"}
+              modelLabel={modelLabel}
+              onPickStarter={pickStarter}
+            />
           </div>
 
           {/* ========== COMPOSER ========== */}
@@ -317,26 +193,14 @@ function Conversation({ id }: { id: string | null }) {
               <Button
                 size="sm"
                 className="absolute -top-11 left-1/2 -translate-x-1/2 rounded-full shadow-md"
-                onClick={() => setFollowing(true)}
+                onClick={follow}
               >
                 <ArrowDown size={15} aria-hidden="true" />
                 Latest
               </Button>
             )}
             <div className="mx-auto max-w-3xl">
-              {active && !writingHere ? (
-                <Notice text="A reply is still being written in another conversation.">
-                  <button
-                    type="button"
-                    onClick={() => useGeneration.getState().stop()}
-                    className="cursor-pointer font-medium text-accent underline underline-offset-2"
-                  >
-                    Stop it
-                  </button>
-                </Notice>
-              ) : (
-                <ConnectionNotice />
-              )}
+              <ComposerNotice busyElsewhere={Boolean(active && !writingHere)} />
               <Composer
                 value={draft}
                 onChange={setDraft}
@@ -413,75 +277,5 @@ function Conversation({ id }: { id: string | null }) {
         onClose={() => setConfirmDelete(false)}
       />
     </main>
-  );
-}
-
-// --- Pending reply ---
-interface PendingProps {
-  text: string;
-  mode: "chat" | "image";
-  /** The prompt of a picture being made, written on its frame. */
-  prompt: string;
-}
-
-function Pending({ text, mode, prompt }: PendingProps) {
-  if (mode === "image")
-    return (
-      <figure className="paper w-full max-w-md p-2.5 pb-0">
-        <div className="developing flex aspect-square items-end p-4">
-          <p className="text-sm text-white/80">
-            Creating the image. This can take up to a minute.
-          </p>
-        </div>
-        <figcaption className="px-1 pt-2 pb-2.5 font-hand text-[1.2rem] leading-tight">
-          <span className="line-clamp-2">{prompt}</span>
-        </figcaption>
-      </figure>
-    );
-  // The reply is formatted as it arrives. The cursor follows the last block (see .streaming).
-  return (
-    <div className="reply streaming" aria-busy="true">
-      {text ? <Markdown text={text} /> : <p />}
-    </div>
-  );
-}
-
-// --- Connection ---
-function ConnectionNotice() {
-  const status = useServer((state) => state.status);
-  const connect = useServer((state) => state.connect);
-
-  // A normal connection takes a moment and needs no note (the sidebar shows it). A note that came
-  // and went would shift the page.
-  if (status === "connecting" || status === "online") return null;
-
-  return (
-    <Notice
-      text={
-        status === "waking"
-          ? "Waking the server. The free host pauses it when nobody is using it. It is usually ready within a minute."
-          : "Can't reach the PinLoft server right now."
-      }
-    >
-      {status === "offline" && (
-        <button
-          type="button"
-          onClick={() => void connect()}
-          className="cursor-pointer font-medium text-accent underline underline-offset-2"
-        >
-          Try again
-        </button>
-      )}
-    </Notice>
-  );
-}
-
-/** A one-line note above the composer, with an optional action. */
-function Notice({ text, children }: { text: string; children?: ReactNode }) {
-  return (
-    <div className="mb-2 flex items-center gap-2 rounded-lg bg-panel px-3 py-2 text-sm text-muted">
-      <span className="flex-1">{text}</span>
-      {children}
-    </div>
   );
 }
