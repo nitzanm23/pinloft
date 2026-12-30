@@ -47,7 +47,7 @@
 
 It is my first project with both sides of the web: a **React client** and an **Express API** that share one contract. The browser never holds an AI key. It talks only to the API, which validates every request, applies usage limits, streams the provider's answer back as Server-Sent Events, and turns provider failures into messages people can act on.
 
-> **Scope:** Full-stack without a database. Conversations and walls are saved in your browser (text in `localStorage`, pictures in IndexedDB) and the server keeps nothing. The live demo runs the API on Render's free plan with Cloudflare Workers AI's free daily allowance, so a first visit may wait about a minute while the server wakes up, and a busy day can reach the demo's daily limit. Accounts, a database, and conversations across devices are the next project's job.
+> **Scope:** Full-stack without a database. Conversations and walls are saved in your browser (text in `localStorage`, pictures in IndexedDB) and the server keeps nothing. The live demo runs the API on Render's free plan with Cloudflare Workers AI's free daily allowance, so a first visit may wait about a minute while the server wakes up, and a busy day can reach the demo's daily limit. Accounts, a database, and conversations across devices are not part of it.
 
 ---
 
@@ -253,7 +253,7 @@ Screenshots and the demo use the built-in mock provider, so the replies describe
 
 ## 🔭 Possible Improvements
 
-- Add a database with accounts, so conversations and walls follow you across devices and the server can apply per-user limits (my next project).
+- Add a database with accounts, so conversations and walls follow you across devices and the server can apply per-user limits.
 - A studio-wide wall that gathers pins from every conversation, with notes of your own between them.
 - Branch a conversation from any message, and edit a sent message to try a different question.
 - Highlight code in replies by language, loaded only when a reply contains code.
