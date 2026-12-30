@@ -1,15 +1,19 @@
-# Monthly dependency updates, grouped into one pull request per ecosystem. CI runs on each one.
+# Quarterly dependency updates, grouped into one pull request per ecosystem, with the npm majors in
+# one of their own. CI runs on each one.
 # The workspaces share one lockfile at the root, so one npm entry covers client, server, and shared.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: monthly
+      interval: quarterly
     groups:
       npm:
         patterns: ["*"]
         update-types: [minor, patch]
+      npm-major:
+        patterns: ["*"]
+        update-types: [major]
     ignore:
       # TypeScript majors wait until typescript-eslint supports them (it supports up to 6.0).
       - dependency-name: "typescript"
@@ -20,7 +24,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: quarterly
     groups:
       actions:
         patterns: ["*"]
